@@ -1,17 +1,23 @@
-# black_hydra
+# BLACK_HYDRA
 
-A new Flutter project.
+Мультиплатформенный проект (Flutter) для удалённого доступа и трансляции экрана.
+Поддержка Android, iOS, Linux, macOS, Windows.
 
-## Getting Started
+## Документация
 
-This project is a starting point for a Flutter application.
+- [Архитектура](docs/ARCHITECTURE_RU.md)
+- [Сборка](docs/BUILD_RU.md)
+- [Безопасность](docs/SECURITY_RU.md)
+- [Host-режим](docs/HOST_MODE_RU.md)
+- [Передача больших файлов](docs/LARGE_FILE_TRANSFER_RU.md)
+- [iOS](docs/IOS_SUPPORT_RU.md)
+- [macOS](docs/MACOS_SUPPORT_RU.md)
+- [Android/Gradle](docs/ANDROID_GRADLE_RU.md)
 
-A few resources to get you started if this is your first Flutter project:
+## Быстрый старт
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+См. [START_HERE_RU.txt](START_HERE_RU.txt) и [BUILD_REPORT_RU.md](BUILD_REPORT_RU.md).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Версия
+
+См. [VERSION.txt](VERSION.txt) и [CHANGELOG_*_RU.md](CHANGELOG_1.2.3_STREAMING_RU.md).

@@ -1,0 +1,128 @@
+// AUTO-GENERATED TEST SCAFFOLD — NOT AN EXECUTABLE TEST FILE.
+// Review the real contract and dependencies before implementing.
+// The skip markers are intentional: no behavior is assumed or faked.
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group("lib/services/connection_service.dart", () {
+    test("PortCheckResult.PortCheckResult [constructor] — public — line 5", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.checkPort [method] — public — line 12", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.PortCheckResult [method] — public — line 19", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.PortCheckResult [method] — public — line 22", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.openInSystemBrowser [method] — public — line 28", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.UnsupportedError [method] — public — line 80", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.runDockerCompose [method] — public — line 83", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.UnsupportedError [method] — public — line 85", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.FileSystemException [method] — public — line 90", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.StateError [method] — public — line 103", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService._firstExistingExecutable [method] — private — line 112", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.runScrcpy [method] — public — line 126", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.UnsupportedError [method] — public — line 133", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService._firstExistingExecutable [method] — private — line 144", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService._firstExistingExecutable [method] — private — line 158", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.launchMoonlight [method] — public — line 165", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("ConnectionService.UnsupportedError [method] — public — line 167", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+  });
+}

@@ -1,0 +1,31 @@
+00:00 +0: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart
+00:00 +0: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer port zero binds an automatically assigned loopback port
+00:00 +1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer requires a valid token for status, upload, download and list
+00:00 +2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes
+00:00 +3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling
+00:00 +4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk
+00:00 +5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range
+00:00 +6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload
+00:00 +7: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer rejects path traversal, mismatched offsets and upload identities
+00:00 +8: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files
+00:00 +9: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_service_test.dart
+00:00 +9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_service_test.dart: reports an open TCP port and elapsed time
+00:00 +10: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart
+00:01 +10: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: saves and restores a connection profile
+00:01 +11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:01 +12: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: rejects a master password shorter than six characters
+00:02 +13: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart
+00:02 +13: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile builds HTTPS Guacamole URL with custom port and path
+00:02 +14: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile forwards an explicitly supplied portal token as query value
+00:02 +15: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile rejects user information embedded into a server URL
+00:02 +16: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile serializes and restores profile fields
+00:02 +17: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart
+00:02 +17: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:02 +18: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration resumes a local partial download with Range and finalizes an unknown-size complete part
+00:02 +19: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration rejects invalid names before opening a local destination
+00:03 +20: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart
+00:03 +20: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects HTTP requests without a token and serves the panel with a token
+00:03 +21: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects WebSocket handshake without a token and accepts a valid token
+00:03 +22: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal is disabled by default and rejects a command
+00:03 +23: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:05 +24: All tests passed!

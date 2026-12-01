@@ -1,0 +1,123 @@
+00:00 +0: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart
+00:00 +0: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile builds HTTPS Guacamole URL with custom port and path
+00:00 +1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile forwards an explicitly supplied portal token as query value
+00:00 +2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile rejects user information embedded into a server URL
+00:00 +3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_profile_test.dart: ConnectionProfile serializes and restores profile fields
+00:00 +4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: saves and restores a connection profile
+00:00 +5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7 -1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7 -1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer requires a valid token for status, upload, download and list [E]
+  Expected: <403>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 74:7       main.<fn>.<fn>
+  
+00:00 +7 -2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7 -3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7 -3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 100:7      main.<fn>.<fn>
+  
+00:00 +7 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +7 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 141:7      main.<fn>.<fn>
+  
+00:00 +7 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects HTTP requests without a token and serves the panel with a token [E]
+  Expected: <403>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_test.dart 30:7                     main.<fn>.<fn>
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:00 +8 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 177:7      main.<fn>.<fn>
+  
+00:00 +9 -6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range [E]
+  Expected: <206>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 189:7      main.<fn>.<fn>
+  
+00:00 +9 -7: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -7: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 200:7      main.<fn>.<fn>
+  
+00:00 +9 -8: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -8: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer rejects path traversal, mismatched offsets and upload identities [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 219:7      main.<fn>.<fn>
+  
+00:00 +9 -9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:00 +9 -9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/host_server_file_transfer_test.dart 234:7      main.<fn>.<fn>
+  
+00:00 +9 -10: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +9 -10: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination [E]
+  HttpException: HTTP 400: , uri = http://127.0.0.1:35879/api/upload/status?name=payload.bin&uploadId=Yid8TkkkS08jQHb-zoBVnzNdxs2L-PT0&total=262161#
+  package:black_hydra/services/remote_control_client.dart 204:7  HydraRemoteClient._readJsonResponse
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:00 +9 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +9 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration resumes a local partial download with Range and finalizes an unknown-size complete part [E]
+  HttpException: Сервер не поддержал Range для докачки (HTTP 400): , uri = http://127.0.0.1:44515/api/download?name=range-payload.bin#
+  package:black_hydra/services/remote_control_client.dart 703:13  HydraRemoteClient.downloadFile
+  
+00:00 +10 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +11 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:00 +12 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:01 +13 -11: Some tests failed.
+
+Failing tests:
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling
+  ... and 7 more

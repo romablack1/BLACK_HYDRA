@@ -1,0 +1,4 @@
+BLACK HYDRA
+Version: 1.2.3+14
+Base: 1.2.2_IOS
+Release: Large-file streaming and resumable transfer (upload/download); successful-only mobile picker cleanup

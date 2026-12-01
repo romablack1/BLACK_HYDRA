@@ -1,0 +1,107 @@
+// AUTO-GENERATED TEST SCAFFOLD — NOT AN EXECUTABLE TEST FILE.
+// Review the real contract and dependencies before implementing.
+// The skip markers are intentional: no behavior is assumed or faked.
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group("lib/widgets/keyboard_panel.dart", () {
+    test("VirtualKey.VirtualKey [constructor] — public — line 8", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("KeyboardPanel.KeyboardPanel [constructor] — public — line 27", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("KeyboardPanel.createState [method] — public — line 83", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.initState [method] — public — line 93", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.dispose [method] — public — line 103", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState._showNativeKeyboard [method] — private — line 109", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.unawaited [method] — public — line 113", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState._sendText [method] — private — line 116", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.build [method] — public — line 129", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.Material [method] — public — line 130", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.unawaited [method] — public — line 179", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState._keyRow [method] — private — line 215", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.SizedBox [method] — public — line 216", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_KeyboardPanelState.Padding [method] — public — line 223", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+  });
+}

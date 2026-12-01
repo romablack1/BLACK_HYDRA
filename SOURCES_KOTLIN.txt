@@ -1,0 +1,824 @@
+
+
+==================== platform_templates/android/app/src/main/kotlin/com/blackhydra/black_hydra/HydraAccessibilityService.kt ====================
+package com.blackhydra.black_hydra
+
+import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.graphics.Path
+import android.os.Bundle
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.WindowManager
+
+class HydraAccessibilityService : AccessibilityService() {
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        instance = this
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        // Remote commands are explicit, token-authenticated and limited to
+        // gestures/global actions/text. We do not inspect or export UI content.
+    }
+
+    override fun onInterrupt() = Unit
+
+    override fun onDestroy() {
+        if (instance === this) instance = null
+        super.onDestroy()
+    }
+
+    fun dispatchRemoteGesture(
+        action: String,
+        normalX: Double,
+        normalY: Double,
+        normalEndX: Double?,
+        normalEndY: Double?,
+        durationMs: Int
+    ): Boolean {
+        if (normalX !in 0.0..1.0 || normalY !in 0.0..1.0) return false
+        val displaySize = currentDisplaySize()
+        val x = (normalX * (displaySize.first - 1)).toFloat()
+        val y = (normalY * (displaySize.second - 1)).toFloat()
+        if (action != "tap" && action != "swipe") return false
+        val path = Path()
+        path.moveTo(x, y)
+        if (action == "tap") {
+            // GestureDescription expects a stroked path; a one-pixel segment
+            // preserves tap semantics while avoiding a zero-length contour.
+            val tapX = if (x + 1f < displaySize.first) x + 1f else (x - 1f).coerceAtLeast(0f)
+            path.lineTo(tapX, y)
+        } else {
+            val endX = normalEndX ?: return false
+            val endY = normalEndY ?: return false
+            if (endX !in 0.0..1.0 || endY !in 0.0..1.0) return false
+            path.lineTo(
+                (endX * (displaySize.first - 1)).toFloat(),
+                (endY * (displaySize.second - 1)).toFloat()
+            )
+        }
+        val duration = durationMs.coerceIn(80, 1500).toLong()
+        val stroke = GestureDescription.StrokeDescription(path, 0, duration)
+        val gesture = GestureDescription.Builder().addStroke(stroke).build()
+        return dispatchGesture(gesture, null, null)
+    }
+
+    fun performRemoteGlobalAction(action: String): Boolean {
+        val globalAction = when (action) {
+            "back" -> GLOBAL_ACTION_BACK
+            "home" -> GLOBAL_ACTION_HOME
+            "recents" -> GLOBAL_ACTION_RECENTS
+            else -> return false
+        }
+        return performGlobalAction(globalAction)
+    }
+
+    fun setFocusedText(text: String): Boolean {
+        if (text.length > 1000) return false
+        val root = rootInActiveWindow ?: return false
+        val target = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: findEditableNode(root)
+        if (target == null) {
+            root.recycle()
+            return false
+        }
+        val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text) }
+        val success = target.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+        if (target !== root) target.recycle()
+        root.recycle()
+        return success
+    }
+
+    private fun findEditableNode(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        if (node.isEditable && node.isEnabled) return AccessibilityNodeInfo.obtain(node)
+        for (index in 0 until node.childCount) {
+            val child = node.getChild(index) ?: continue
+            val found = findEditableNode(child)
+            child.recycle()
+            if (found != null) return found
+        }
+        return null
+    }
+
+    private fun currentDisplaySize(): Pair<Int, Int> {
+        val windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        val metrics = android.util.DisplayMetrics()
+        @Suppress("DEPRECATION")
+        windowManager.defaultDisplay.getRealMetrics(metrics)
+        return Pair(metrics.widthPixels.coerceAtLeast(1), metrics.heightPixels.coerceAtLeast(1))
+    }
+
+    companion object {
+        @Volatile
+        var instance: HydraAccessibilityService? = null
+            private set
+    }
+}
+
+
+==================== platform_templates/android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt ====================
+package com.blackhydra.black_hydra
+
+import android.Manifest
+import android.app.Activity
+import android.app.ActivityManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.database.Cursor
+import android.media.projection.MediaProjectionManager
+import android.net.Uri
+import android.os.Build
+import android.os.BatteryManager
+import android.os.Bundle
+import android.os.Environment
+import android.os.Handler
+import android.os.Looper
+import android.provider.OpenableColumns
+import android.provider.Settings
+import android.content.IntentFilter
+import android.view.WindowManager
+import android.text.TextUtils
+import java.io.File
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+    private val platformChannelName = "black_hydra/platform"
+    private val hostChannelName = "black_hydra/host"
+    private val frameChannelName = "black_hydra/screen_frames"
+    private val captureStatusChannelName = "black_hydra/screen_capture_status"
+    private val projectionRequestCode = 8217
+    private val notificationRequestCode = 8216
+    private val filePickerRequestCode = 8218
+    private var pendingFilePickerResult: MethodChannel.Result? = null
+    private var pendingProjectionResult: MethodChannel.Result? = null
+    private val projectionStartTimeout = Runnable {
+        finishProjectionRequest(
+            success = false,
+            errorCode = "PROJECTION_START_TIMEOUT",
+            message = "Android не подтвердил запуск MediaProjection за 15 секунд. Проверь разрешения и системное уведомление."
+        )
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        currentActivity = this
+    }
+
+    override fun onDestroy() {
+        if (currentActivity === this) currentActivity = null
+        mainHandler.removeCallbacks(projectionStartTimeout)
+        pendingFilePickerResult?.success(null)
+        pendingFilePickerResult = null
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        super.onDestroy()
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, platformChannelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "appDataDirectory" -> result.success(filesDir.absolutePath)
+                    "downloadsDirectory" -> result.success(resolveDownloadsDirectory())
+                    "pickUploadFile" -> launchFilePicker(result)
+                    "clearPickedFileTemp" -> {
+                        val directory = uploadStagingDirectory()
+                        result.success(!directory.exists() || directory.deleteRecursively())
+                    }
+                    "launchMoonlight" -> launchMoonlight(result)
+                    "openUrl" -> {
+                        val raw = call.argument<String>("url")
+                        if (raw.isNullOrBlank()) {
+                            result.error("BAD_URL", "URL is empty", null)
+                        } else {
+                            try {
+                                val uri = Uri.parse(raw)
+                                if (uri.scheme != "https" && uri.scheme != "http") {
+                                    result.error("BAD_SCHEME", "Only HTTP and HTTPS URLs are allowed.", null)
+                                    return@setMethodCallHandler
+                                }
+                                startActivity(Intent(Intent.ACTION_VIEW, uri))
+                                result.success(true)
+                            } catch (error: Exception) {
+                                result.error("OPEN_URL_FAILED", error.message, null)
+                            }
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, hostChannelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "downloadsDirectory" -> {
+                        try { result.success(resolveDownloadsDirectory()) }
+                        catch (error: Exception) { result.error("DOWNLOADS_DIR_FAILED", error.message, null) }
+                    }
+                    "pickUploadFile" -> launchFilePicker(result)
+                    "clearPickedFileTemp" -> {
+                        try {
+                            val directory = uploadStagingDirectory()
+                            if (directory.exists()) directory.deleteRecursively()
+                            result.success(true)
+                        } catch (error: Exception) {
+                            result.error("CLEAR_UPLOAD_TEMP_FAILED", error.message, null)
+                        }
+                    }
+                    "isAccessibilityEnabled" -> result.success(isHydraAccessibilityEnabled())
+                    "openAccessibilitySettings" -> {
+                        try {
+                            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                            result.success(true)
+                        } catch (error: Exception) {
+                            result.error("ACCESSIBILITY_SETTINGS_FAILED", error.message, null)
+                        }
+                    }
+                    "requestScreenCapture" -> requestScreenCapture(result)
+                    "stopScreenCapture" -> {
+                        stopService(Intent(this, ScreenCaptureService::class.java))
+                        result.success(true)
+                    }
+                    "dispatchGesture" -> {
+                        val service = HydraAccessibilityService.instance
+                        if (service == null) {
+                            result.success(false)
+                        } else {
+                            val action = call.argument<String>("action") ?: ""
+                            val x = call.argument<Double>("x") ?: 0.0
+                            val y = call.argument<Double>("y") ?: 0.0
+                            val endX = call.argument<Double>("endX")
+                            val endY = call.argument<Double>("endY")
+                            val duration = call.argument<Int>("durationMs") ?: 250
+                            result.success(service.dispatchRemoteGesture(action, x, y, endX, endY, duration))
+                        }
+                    }
+                    "performGlobalAction" -> {
+                        val action = call.argument<String>("action") ?: ""
+                        result.success(HydraAccessibilityService.instance?.performRemoteGlobalAction(action) ?: false)
+                    }
+                    "setFocusedText" -> {
+                        val text = call.argument<String>("text") ?: ""
+                        result.success(HydraAccessibilityService.instance?.setFocusedText(text) ?: false)
+                    }
+                    "getDeviceTelemetry" -> {
+                        try {
+                            result.success(readDeviceTelemetry())
+                        } catch (error: Exception) {
+                            result.error("TELEMETRY_FAILED", error.message, null)
+                        }
+                    }
+                    "setKeepScreenOn" -> {
+                        val enabled = call.argument<Boolean>("enabled") ?: false
+                        if (enabled) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, frameChannelName)
+            .setStreamHandler(object : EventChannel.StreamHandler {
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                    frameSink = events
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    frameSink = null
+                }
+            })
+
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, captureStatusChannelName)
+            .setStreamHandler(object : EventChannel.StreamHandler {
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                    captureStatusSink = events
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    captureStatusSink = null
+                }
+            })
+    }
+
+    private fun readDeviceTelemetry(): Map<String, Any?> {
+        val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val memoryInfo = ActivityManager.MemoryInfo()
+        activityManager.getMemoryInfo(memoryInfo)
+        val totalBytes = memoryInfo.totalMem.coerceAtLeast(0L)
+        val availableBytes = memoryInfo.availMem.coerceIn(0L, totalBytes)
+
+        val batteryManager = getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+        val capacity = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            .takeIf { it in 0..100 }
+        val batteryIntent = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val temperatureTenths = batteryIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+            ?: Int.MIN_VALUE
+        val temperature = if (temperatureTenths != Int.MIN_VALUE) temperatureTenths / 10.0 else null
+
+        return mapOf(
+            "ramTotalGb" to totalBytes.toDouble() / 1024.0 / 1024.0 / 1024.0,
+            "ramFreeGb" to availableBytes.toDouble() / 1024.0 / 1024.0 / 1024.0,
+            "ramUsedGb" to (totalBytes - availableBytes).toDouble() / 1024.0 / 1024.0 / 1024.0,
+            "batteryPercent" to capacity,
+            "batteryTemperatureC" to temperature
+        )
+    }
+
+    private fun launchFilePicker(result: MethodChannel.Result) {
+        if (pendingFilePickerResult != null) {
+            result.error("FILE_PICKER_PENDING", "A file selection dialog is already open.", null)
+            return
+        }
+        pendingFilePickerResult = result
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+            }
+            startActivityForResult(intent, filePickerRequestCode)
+        } catch (error: Exception) {
+            pendingFilePickerResult = null
+            result.error("FILE_PICKER_FAILED", error.message, null)
+        }
+    }
+
+    private fun completeFilePicker(resultCode: Int, data: Intent?) {
+        val pending = pendingFilePickerResult
+        pendingFilePickerResult = null
+        if (pending == null) return
+        if (resultCode != Activity.RESULT_OK || data?.data == null) {
+            pending.success(null)
+            return
+        }
+        try {
+            val uri = data.data!!
+            val displayName = queryDisplayName(uri) ?: "upload.bin"
+            val safeName = File(displayName.replace('\\', '/')).name
+                .replace(Regex("[\\r\\n\\u0000]"), "_")
+                .ifBlank { "upload.bin" }
+            val directory = uploadStagingDirectory()
+            if (!directory.exists() && !directory.mkdirs()) {
+                throw IllegalStateException("Не удалось создать временную папку загрузки.")
+            }
+            val staged = File(directory, "${System.currentTimeMillis()}_${safeName}")
+            val temporary = File(directory, "${staged.name}.copying")
+            val input = contentResolver.openInputStream(uri)
+                ?: throw IllegalStateException("Не удалось открыть выбранный документ.")
+            var total = 0L
+            input.use { source ->
+                temporary.outputStream().buffered(64 * 1024).use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val count = source.read(buffer)
+                        if (count < 0) break
+                        if (count == 0) continue
+                        output.write(buffer, 0, count)
+                        total += count.toLong()
+                    }
+                    output.flush()
+                }
+            }
+            if (!temporary.renameTo(staged)) {
+                throw IllegalStateException("Не удалось завершить копирование выбранного документа.")
+            }
+            pending.success(mapOf("name" to safeName, "path" to staged.absolutePath, "size" to total))
+        } catch (error: Exception) {
+            pending.error("FILE_READ_FAILED", error.message ?: "Не удалось подготовить выбранный файл.", null)
+        }
+    }
+
+    private fun uploadStagingDirectory(): File {
+        val external = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: cacheDir
+        return File(external, "BlackHydra_UploadStaging")
+    }
+
+    private fun queryDisplayName(uri: Uri): String? {
+        var cursor: Cursor? = null
+        return try {
+            cursor = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            if (cursor != null && cursor.moveToFirst()) {
+                val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (index >= 0) cursor.getString(index) else null
+            } else null
+        } finally {
+            cursor?.close()
+        }
+    }
+
+    private fun resolveDownloadsDirectory(): String {
+        val external = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: filesDir
+        val directory = File(external, "BlackHydra_Drop")
+        if (!directory.exists() && !directory.mkdirs()) {
+            throw IllegalStateException("Не удалось создать каталог ${directory.absolutePath}")
+        }
+        return directory.absolutePath
+    }
+
+    private fun requestScreenCapture(result: MethodChannel.Result) {
+        if (pendingProjectionResult != null) {
+            result.error("PROJECTION_PENDING", "A screen capture permission request is already open.", null)
+            return
+        }
+        pendingProjectionResult = result
+
+        // The notification permission is useful but is not the MediaProjection
+        // consent itself. If Android 13+ denies POST_NOTIFICATIONS, continue to
+        // the mandatory system screen-capture consent dialog.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), notificationRequestCode)
+            return
+        }
+        launchProjectionConsent()
+    }
+
+    private fun launchProjectionConsent() {
+        try {
+            val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+            startActivityForResult(manager.createScreenCaptureIntent(), projectionRequestCode)
+        } catch (error: Exception) {
+            finishProjectionRequest(false, "PROJECTION_REQUEST_FAILED", error.message ?: "Не удалось запросить разрешение MediaProjection.")
+        }
+    }
+
+    @Deprecated("Deprecated in Android API; retained for FlutterActivity compatibility")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != notificationRequestCode) return
+        // Notification permission denial must not be treated as denial of the
+        // separate MediaProjection user-consent dialog.
+        launchProjectionConsent()
+    }
+
+    @Deprecated("Deprecated in Android API; retained for FlutterActivity compatibility")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == filePickerRequestCode) {
+            completeFilePicker(resultCode, data)
+            return
+        }
+        if (requestCode != projectionRequestCode) return
+
+        if (resultCode != Activity.RESULT_OK || data == null) {
+            finishProjectionRequest(false, "PROJECTION_DENIED", "Пользователь отменил системное разрешение на захват экрана.")
+            return
+        }
+
+        try {
+            val serviceIntent = Intent(this, ScreenCaptureService::class.java).apply {
+                putExtra(ScreenCaptureService.EXTRA_RESULT_CODE, resultCode)
+                putExtra(ScreenCaptureService.EXTRA_RESULT_DATA, data)
+            }
+            // Arm the timeout before asking Android to start the service. This
+            // avoids a race where the service reports success before the timer
+            // has been registered on the Activity thread.
+            mainHandler.removeCallbacks(projectionStartTimeout)
+            mainHandler.postDelayed(projectionStartTimeout, 15_000L)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent)
+            } else {
+                startService(serviceIntent)
+            }
+        } catch (error: Exception) {
+            finishProjectionRequest(false, "PROJECTION_SERVICE_FAILED", error.message ?: "Не удалось запустить foreground service.")
+        }
+    }
+
+    private fun finishProjectionRequest(success: Boolean, errorCode: String = "PROJECTION_FAILED", message: String? = null) {
+        mainHandler.removeCallbacks(projectionStartTimeout)
+        val pending = pendingProjectionResult
+        pendingProjectionResult = null
+        if (success) {
+            pending?.success(true)
+        } else {
+            pending?.success(false)
+            emitCaptureStatus(false, message ?: errorCode)
+        }
+    }
+
+    private fun isHydraAccessibilityEnabled(): Boolean {
+        val expected = ComponentName(this, HydraAccessibilityService::class.java).flattenToString()
+        val enabled = Settings.Secure.getString(
+            contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        val splitter = TextUtils.SimpleStringSplitter(':')
+        splitter.setString(enabled)
+        while (splitter.hasNext()) {
+            if (splitter.next().equals(expected, ignoreCase = true)) return true
+        }
+        return false
+    }
+
+    private fun launchMoonlight(result: MethodChannel.Result) {
+        val candidates = listOf("com.limelight", "com.limelight.unofficial", "com.limelight.debug")
+        val launchIntent = candidates
+            .asSequence()
+            .mapNotNull { packageName -> packageManager.getLaunchIntentForPackage(packageName) }
+            .firstOrNull()
+
+        if (launchIntent == null) {
+            result.error("MOONLIGHT_NOT_INSTALLED", "Moonlight for Android was not found. Install the official Moonlight client first.", null)
+            return
+        }
+        try {
+            startActivity(launchIntent)
+            result.success(true)
+        } catch (error: Exception) {
+            result.error("MOONLIGHT_LAUNCH_FAILED", error.message, null)
+        }
+    }
+
+    companion object {
+        private val mainHandler = Handler(Looper.getMainLooper())
+
+        @Volatile
+        private var currentActivity: MainActivity? = null
+
+        @Volatile
+        private var frameSink: EventChannel.EventSink? = null
+
+        @Volatile
+        private var captureStatusSink: EventChannel.EventSink? = null
+
+        fun completeProjectionStart(success: Boolean, message: String? = null) {
+            mainHandler.post {
+                val activity = currentActivity
+                if (activity != null) {
+                    if (success) activity.finishProjectionRequest(true)
+                    else activity.finishProjectionRequest(false, "PROJECTION_START_FAILED", message)
+                }
+            }
+        }
+
+        fun emitScreenFrame(jpegBytes: ByteArray) {
+            mainHandler.post {
+                frameSink?.success(mapOf("mime" to "image/jpeg", "bytes" to jpegBytes))
+            }
+        }
+
+        fun emitCaptureStatus(active: Boolean, message: String? = null) {
+            mainHandler.post {
+                captureStatusSink?.success(mapOf("active" to active, "message" to message))
+            }
+        }
+    }
+}
+
+
+==================== platform_templates/android/app/src/main/kotlin/com/blackhydra/black_hydra/ScreenCaptureService.kt ====================
+package com.blackhydra.black_hydra
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
+import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
+import android.hardware.display.VirtualDisplay
+import android.media.Image
+import android.media.ImageReader
+import android.media.projection.MediaProjection
+import android.media.projection.MediaProjectionManager
+import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.IBinder
+import android.util.DisplayMetrics
+import android.view.WindowManager
+import java.io.ByteArrayOutputStream
+import java.util.concurrent.atomic.AtomicLong
+
+class ScreenCaptureService : Service() {
+    private var foregroundReady = false
+    private var projection: MediaProjection? = null
+    private var virtualDisplay: VirtualDisplay? = null
+    private var imageReader: ImageReader? = null
+    private var workerThread: HandlerThread? = null
+    private var workerHandler: Handler? = null
+    private var projectionCallback: MediaProjection.Callback? = null
+    private val lastFrameAt = AtomicLong(0L)
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        createNotificationChannel()
+        try {
+            // The Activity starts this service only after the user has accepted
+            // createScreenCaptureIntent(). Android 14+ requires the mediaProjection
+            // foreground type before getMediaProjection() is called.
+            startForegroundCompat()
+            foregroundReady = true
+        } catch (error: Exception) {
+            MainActivity.completeProjectionStart(false, "Не удалось запустить foreground service: ${error.message}")
+            MainActivity.emitCaptureStatus(false, "Foreground service failed: ${error.message}")
+            stopSelf()
+        }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!foregroundReady) return START_NOT_STICKY
+        val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
+        val data = if (Build.VERSION.SDK_INT >= 33) {
+            intent?.getParcelableExtra(EXTRA_RESULT_DATA, Intent::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent?.getParcelableExtra(EXTRA_RESULT_DATA)
+        }
+        if (data == null || resultCode == 0) {
+            MainActivity.completeProjectionStart(false, "Не получен результат системного разрешения MediaProjection.")
+            MainActivity.emitCaptureStatus(false, "Нет данных разрешения MediaProjection.")
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        startProjection(resultCode, data)
+        return START_NOT_STICKY
+    }
+
+    private fun startForegroundCompat() {
+        val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, CHANNEL_ID)
+                .setContentTitle("BLACK HYDRA — трансляция экрана")
+                .setContentText("Экран передаётся только авторизованным клиентам узла.")
+                .setSmallIcon(android.R.drawable.ic_menu_camera)
+                .setCategory(Notification.CATEGORY_SERVICE)
+                .setOngoing(true)
+                .build()
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+                .setContentTitle("BLACK HYDRA — трансляция экрана")
+                .setContentText("Трансляция экрана активна.")
+                .setSmallIcon(android.R.drawable.ic_menu_camera)
+                .setOngoing(true)
+                .build()
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val channel = NotificationChannel(CHANNEL_ID, "BLACK HYDRA screen capture", NotificationManager.IMPORTANCE_LOW)
+        channel.description = "Показывает, когда BLACK HYDRA передаёт экран устройства."
+        manager.createNotificationChannel(channel)
+    }
+
+    private fun startProjection(resultCode: Int, data: Intent) {
+        if (projection != null) stopCapture()
+        try {
+            val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+            val mediaProjection = manager.getMediaProjection(resultCode, data)
+            projection = mediaProjection
+
+            val metrics = DisplayMetrics()
+            val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.getRealMetrics(metrics)
+            val width = metrics.widthPixels.coerceAtLeast(1)
+            val height = metrics.heightPixels.coerceAtLeast(1)
+            val density = metrics.densityDpi
+
+            workerThread = HandlerThread("HydraScreenCapture").also { it.start() }
+            workerHandler = Handler(workerThread!!.looper)
+            imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            imageReader!!.setOnImageAvailableListener({ reader -> onImageAvailable(reader) }, workerHandler)
+
+            projectionCallback = object : MediaProjection.Callback() {
+                override fun onStop() {
+                    stopCapture(stopProjection = false)
+                    MainActivity.emitCaptureStatus(false, "Системная трансляция экрана Android остановлена.")
+                    stopSelf()
+                }
+            }
+            mediaProjection.registerCallback(projectionCallback!!, workerHandler)
+
+            // Android 14+ permits one VirtualDisplay per user-approved projection.
+            val createdDisplay = mediaProjection.createVirtualDisplay(
+                "BLACK HYDRA Screen",
+                width,
+                height,
+                density,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                imageReader!!.surface,
+                null,
+                workerHandler
+            ) ?: throw IllegalStateException("MediaProjection.createVirtualDisplay вернул null.")
+            virtualDisplay = createdDisplay
+
+            MainActivity.emitCaptureStatus(true, "MediaProjection активен.")
+            MainActivity.completeProjectionStart(true)
+        } catch (error: Exception) {
+            stopCapture()
+            MainActivity.emitCaptureStatus(false, "Не удалось начать захват экрана: ${error.message}")
+            MainActivity.completeProjectionStart(false, error.message ?: "MediaProjection failed")
+            stopSelf()
+        }
+    }
+
+    private fun onImageAvailable(reader: ImageReader) {
+        var image: Image? = null
+        try {
+            image = reader.acquireLatestImage() ?: return
+            val now = System.currentTimeMillis()
+            if (now - lastFrameAt.get() < FRAME_INTERVAL_MS) return
+            lastFrameAt.set(now)
+
+            val plane = image.planes.firstOrNull() ?: return
+            val buffer = plane.buffer
+            val pixelStride = plane.pixelStride
+            val rowStride = plane.rowStride
+            val rowPadding = rowStride - pixelStride * image.width
+            val paddedWidth = image.width + rowPadding / pixelStride
+            val full = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
+            full.copyPixelsFromBuffer(buffer)
+            val cropped = Bitmap.createBitmap(full, 0, 0, image.width, image.height)
+            full.recycle()
+
+            val maxDimension = 1280
+            val scale = minOf(1.0, maxDimension.toDouble() / maxOf(cropped.width, cropped.height))
+            val output = if (scale < 1.0) {
+                Bitmap.createScaledBitmap(
+                    cropped,
+                    (cropped.width * scale).toInt().coerceAtLeast(1),
+                    (cropped.height * scale).toInt().coerceAtLeast(1),
+                    true
+                )
+            } else {
+                cropped
+            }
+            if (output !== cropped) cropped.recycle()
+
+            val stream = ByteArrayOutputStream()
+            output.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, stream)
+            output.recycle()
+            MainActivity.emitScreenFrame(stream.toByteArray())
+            stream.close()
+        } catch (_: Exception) {
+            // A dropped frame is preferable to terminating the foreground capture service.
+        } finally {
+            image?.close()
+        }
+    }
+
+    private fun stopCapture(stopProjection: Boolean = true) {
+        try { virtualDisplay?.release() } catch (_: Exception) {}
+        virtualDisplay = null
+        try { imageReader?.setOnImageAvailableListener(null, null) } catch (_: Exception) {}
+        try { imageReader?.close() } catch (_: Exception) {}
+        imageReader = null
+        try {
+            val callback = projectionCallback
+            if (callback != null) projection?.unregisterCallback(callback)
+        } catch (_: Exception) {}
+        projectionCallback = null
+        if (stopProjection) {
+            try { projection?.stop() } catch (_: Exception) {}
+        }
+        projection = null
+        try { workerThread?.quitSafely() } catch (_: Exception) {}
+        workerThread = null
+        workerHandler = null
+    }
+
+    override fun onDestroy() {
+        stopCapture()
+        if (foregroundReady) {
+            if (Build.VERSION.SDK_INT >= 24) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
+        }
+        MainActivity.emitCaptureStatus(false, "Захват экрана остановлен.")
+        super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_RESULT_CODE = "hydra_projection_result_code"
+        const val EXTRA_RESULT_DATA = "hydra_projection_result_data"
+        private const val CHANNEL_ID = "black_hydra_screen_capture"
+        private const val NOTIFICATION_ID = 8218
+        private const val FRAME_INTERVAL_MS = 1000L
+        private const val JPEG_QUALITY = 62
+    }
+}

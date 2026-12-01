@@ -1,0 +1,261 @@
+// AUTO-GENERATED TEST SCAFFOLD — NOT AN EXECUTABLE TEST FILE.
+// Review the real contract and dependencies before implementing.
+// The skip markers are intentional: no behavior is assumed or faked.
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group("lib/services/app_storage.dart", () {
+    test("AppStorage.AppStorage [constructor] — public — line 12", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.profiles [getter] — public — line 24", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.isUnlocked [getter] — public — line 26", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.hasPin [getter] — public — line 27", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.dataDirectory [getter] — public — line 28", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.deviceRole [getter] — public — line 29", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.serverBundlePath [getter] — public — line 30", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.initialize [method] — public — line 32", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._profilesFile [getter] — private — line 60", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._vaultFile [getter] — private — line 62", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._settingsFile [getter] — private — line 63", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._resolveDataDirectory [method] — private — line 65", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.Directory [method] — public — line 82", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.Directory [method] — public — line 90", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._deriveKey [method] — private — line 93", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._encrypt [method] — private — line 102", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._decrypt [method] — private — line 116", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.createPin [method] — public — line 130", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.ArgumentError [method] — public — line 132", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._saveVault [method] — private — line 147", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 148", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.unlock [method] — public — line 151", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 163", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.lock [method] — public — line 171", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 173", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.saveProfile [method] — public — line 176", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 187", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.deleteProfile [method] — public — line 190", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 200", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.saveProfileToken [method] — public — line 203", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._saveVault [method] — private — line 213", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.readProfileToken [method] — public — line 216", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._decrypt [method] — private — line 222", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.updateSettings [method] — public — line 225", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage.notifyListeners [method] — public — line 229", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("AppStorage._saveVault [method] — private — line 232", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+  });
+}

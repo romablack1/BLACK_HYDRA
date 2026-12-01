@@ -1,0 +1,57 @@
+Analyzing 2 items...                                            
+
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/main.dart:1:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/game_screen.dart:3:1 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/game_screen.dart:170:15 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/game_screen.dart:171:15 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/home_screen.dart:3:1 • deprecated_member_use
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/home_screen.dart:496:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/home_screen.dart:497:12 • curly_braces_in_flow_control_structures
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/host_screen.dart:4:1 • deprecated_member_use
+   info • Unnecessary use of multiple underscores. Try using '_' • lib/screens/host_screen.dart:484:47 • unnecessary_underscores
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/mirror_screen.dart:3:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/pin_gate.dart:1:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/profile_editor.dart:1:1 • deprecated_member_use
+   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart'. Try removing the import directive • lib/screens/remote_tools_screen.dart:6:8 • unnecessary_import
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/remote_tools_screen.dart:8:1 • deprecated_member_use
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/screens/remote_tools_screen.dart:1492:13 • prefer_const_constructors
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/session_screen.dart:6:1 • deprecated_member_use
+   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/services/host_platform_bridge.dart:1:8 • unnecessary_import
+   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/services/host_server.dart:6:8 • unnecessary_import
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/services/host_server.dart:779:9 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/services/host_server.dart:835:13 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/services/host_server.dart:844:9 • use_null_aware_elements
+   info • Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private • lib/services/host_server.dart:893:10 • library_private_types_in_public_api
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:912:36 • valid_regexps
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:930:33 • valid_regexps
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:931:20 • valid_regexps
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:932:37 • valid_regexps
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:935:38 • valid_regexps
+   info • Invalid regular expression syntax. Try correcting the regular expression • lib/services/host_server.dart:946:38 • valid_regexps
+   info • Unnecessary braces in a string interpolation. Try removing the braces • lib/services/host_server.dart:958:43 • unnecessary_brace_in_string_interps
+   info • Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private • lib/services/host_server.dart:1064:10 • library_private_types_in_public_api
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/services/host_server.dart:1085:31 • use_null_aware_elements
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/services/host_server.dart:1716:14 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/services/host_server.dart:1732:14 • prefer_const_constructors
+   info • Use interpolation to compose strings and values. Try using string interpolation to build the composite string • lib/services/host_server.dart:1794:32 • prefer_interpolation_to_compose_strings
+   info • Unnecessary escape in string literal. Remove the '\' escape • lib/services/host_server.dart:1796:51 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal. Remove the '\' escape • lib/services/host_server.dart:1796:57 • unnecessary_string_escapes
+warning • The '!' will have no effect because the receiver can't be null. Try removing the '!' operator • lib/services/host_server.dart:1884:70 • unnecessary_non_null_assertion
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/services/host_server.dart:2072:9 • use_null_aware_elements
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2198:49 • empty_catches
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2238:91 • empty_catches
+warning • The exception variable 'error' isn't used, so the 'catch' clause can be removed. Try removing the catch clause • lib/services/host_server.dart:2240:33 • unused_catch_clause
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2241:91 • empty_catches
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2243:156 • empty_catches
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2245:91 • empty_catches
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2247:156 • empty_catches
+   info • Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause • lib/services/host_server.dart:2249:91 • empty_catches
+   info • Parameter 'uri' could be a super parameter. Trying converting 'uri' to a super parameter • lib/services/remote_control_client.dart:44:3 • use_super_parameters
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/services/remote_control_client.dart:102:13 • prefer_const_constructors
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/services/remote_control_client.dart:358:103 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/services/remote_control_client.dart:750:47 • prefer_const_constructors
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/hydra_brand.dart:1:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/keyboard_panel.dart:3:1 • deprecated_member_use
+   info • The import of 'dart:async' is unnecessary because all of the used elements are also provided by the import of 'package:flutter_test/flutter_test.dart'. Try removing the import directive • test/host_server_file_transfer_test.dart:1:8 • unnecessary_import
+
+53 issues found. (ran in 0.6s)

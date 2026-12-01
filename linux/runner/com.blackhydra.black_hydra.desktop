@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BLACK HYDRA
+Comment=Secure remote desktop node and client
+Exec=black_hydra
+Icon=com.blackhydra.black_hydra
+Terminal=false
+Categories=Network;Utility;
+StartupWMClass=com.blackhydra.black_hydra
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

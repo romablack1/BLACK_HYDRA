@@ -1,0 +1,2191 @@
+# BLACK HYDRA — локальный полный аудит
+
+- Время: `2026-12-01T23:50:41+03:00`
+- Версия генератора: `1.0.0`
+- Корень проекта: `/home/romablack1/BLACK_HYDRA_ROUND2_BUILD`
+- Версия из pubspec: `1.2.3+14`
+
+> Важно: это инвентаризация исходников и запуск доступных автоматических проверок. Наличие метода в коде не доказывает, что его поведение работает. Сгенерированные заготовки намеренно помечены skip и не считаются пройденными тестами.
+
+## Сводка проекта
+
+- Dart-файлов: **19**
+- Native/platform/source files: **76**
+- Экранных Widget-классов (эвристика): **15**
+- Классов/миксинов/extension (эвристика): **46**
+- Найденных Dart-деклараций функций/методов/getter/setter: **1000**
+- Существующих test/testWidgets: **24**
+- Сопоставлений тестов с импортируемыми Dart-файлами: **9**
+- Найденных MethodChannel/EventChannel/методов: **46**
+- Найденных HTTP method/path условий: **17**
+
+## Проверки, которые реально запускались
+
+- `flutter test --concurrency=1 --reporter expanded --coverage` — **passed** (exit: `0`); лог: `/home/romablack1/BLACK_HYDRA_ROUND2_BUILD/audit_reports/full_audit_20261201_234029/logs/flutter-test.log`
+- `flutter analyze lib test` — **failed** (exit: `1`); лог: `/home/romablack1/BLACK_HYDRA_ROUND2_BUILD/audit_reports/full_audit_20261201_234029/logs/flutter-analyze.log`
+
+### Dart Analyzer
+
+- Errors: **0**
+- Warnings: **0**
+- Infos: **92**
+- Summary: 92 issues found. (ran in 0.3s)
+
+## Экранные виджеты
+
+- `BlackHydraApp` — `lib/main.dart:13`
+- `GameScreen` — `lib/screens/game_screen.dart:8`
+- `HomeScreen` — `lib/screens/home_screen.dart:16`
+- `_DashboardPage` — `lib/screens/home_screen.dart:200`
+- `_ConnectionsPage` — `lib/screens/home_screen.dart:367`
+- `_ToolsPage` — `lib/screens/home_screen.dart:455`
+- `HostScreen` — `lib/screens/host_screen.dart:10`
+- `_StatusPill` — `lib/screens/host_screen.dart:518`
+- `MirrorScreen` — `lib/screens/mirror_screen.dart:7`
+- `PinGateScreen` — `lib/screens/pin_gate.dart:4`
+- `ProfileEditorDialog` — `lib/screens/profile_editor.dart:15`
+- `RemoteToolsScreen` — `lib/screens/remote_tools_screen.dart:15`
+- `SessionScreen` — `lib/screens/session_screen.dart:14`
+- `HydraBrand` — `lib/widgets/hydra_brand.dart:2`
+- `KeyboardPanel` — `lib/widgets/keyboard_panel.dart:22`
+
+## Функции и методы по исходникам
+
+Ниже — эвристически найденные декларации. Статус mentions — только текстовое упоминание в тесте, который импортирует файл; это не доказывает проверку поведения.
+
+### `lib/main.dart` (6 деклараций)
+- `<top-level>.main` — function, public, строка 7; нет упоминания в импортирующем тесте
+- `<top-level>.runApp` — function, public, строка 11; нет упоминания в импортирующем тесте
+- `BlackHydraApp.BlackHydraApp` — constructor, public, строка 15; нет упоминания в импортирующем тесте
+- `BlackHydraApp.build` — method, public, строка 19; нет упоминания в импортирующем тесте
+- `BlackHydraApp.AnimatedBuilder` — method, public, строка 30; нет упоминания в импортирующем тесте
+- `BlackHydraApp.HomeScreen` — method, public, строка 80; нет упоминания в импортирующем тесте
+### `lib/models/connection_profile.dart` (10 деклараций)
+- `ConnectionProfile.ConnectionProfile` — constructor, public, строка 5; упоминается в тесте
+- `ConnectionProfile.baseUri` — getter, public, строка 22; нет упоминания в импортирующем тесте
+- `ConnectionProfile.FormatException` — method, public, строка 30; нет упоминания в импортирующем тесте
+- `ConnectionProfile.FormatException` — method, public, строка 33; нет упоминания в импортирующем тесте
+- `ConnectionProfile.host` — getter, public, строка 37; упоминается в тесте
+- `ConnectionProfile.guacamoleUri` — method, public, строка 40; упоминается в тесте
+- `ConnectionProfile.toJson` — method, public, строка 54; упоминается в тесте
+- `ConnectionProfile.ConnectionProfile` — constructor, public, строка 65; упоминается в тесте
+- `ConnectionProfile.copyWith` — method, public, строка 76; упоминается в тесте
+- `ConnectionProfile.ConnectionProfile` — constructor, public, строка 84; упоминается в тесте
+### `lib/screens/game_screen.dart` (18 деклараций)
+- `GameScreen.GameScreen` — constructor, public, строка 10; нет упоминания в импортирующем тесте
+- `GameScreen.createState` — method, public, строка 14; нет упоминания в импортирующем тесте
+- `_GameScreenState.initState` — method, public, строка 30; нет упоминания в импортирующем тесте
+- `_GameScreenState.dispose` — method, public, строка 37; нет упоминания в импортирующем тесте
+- `_GameScreenState._normalizedMoonlightHost` — method, private, строка 43; нет упоминания в импортирующем тесте
+- `_GameScreenState._launchMoonlight` — method, private, строка 50; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 53; нет упоминания в импортирующем тесте
+- `_GameScreenState.setState` — method, public, строка 57; нет упоминания в импортирующем тесте
+- `_GameScreenState._openSunshine` — method, private, строка 75; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 78; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 83; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 88; нет упоминания в импортирующем тесте
+- `_GameScreenState._copyHost` — method, private, строка 109; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 111; нет упоминания в импортирующем тесте
+- `_GameScreenState._message` — method, private, строка 114; нет упоминания в импортирующем тесте
+- `_GameScreenState.build` — method, public, строка 119; нет упоминания в импортирующем тесте
+- `_GameScreenState.Scaffold` — method, public, строка 121; нет упоминания в импортирующем тесте
+- `_GameScreenState.SizedBox` — method, public, строка 188; нет упоминания в импортирующем тесте
+### `lib/screens/home_screen.dart` (42 деклараций)
+- `HomeScreen.HomeScreen` — constructor, public, строка 18; нет упоминания в импортирующем тесте
+- `HomeScreen.createState` — method, public, строка 22; нет упоминания в импортирующем тесте
+- `_HomeScreenState.dispose` — method, public, строка 31; нет упоминания в импортирующем тесте
+- `_HomeScreenState.initState` — method, public, строка 37; нет упоминания в импортирующем тесте
+- `_HomeScreenState._selectRole` — method, private, строка 42; нет упоминания в импортирующем тесте
+- `_HomeScreenState.setState` — method, public, строка 43; нет упоминания в импортирующем тесте
+- `_HomeScreenState._addProfile` — method, private, строка 47; нет упоминания в импортирующем тесте
+- `_HomeScreenState._editProfile` — method, private, строка 60; нет упоминания в импортирующем тесте
+- `_HomeScreenState._deleteProfile` — method, private, строка 75; нет упоминания в импортирующем тесте
+- `_HomeScreenState._connect` — method, private, строка 90; нет упоминания в импортирующем тесте
+- `_HomeScreenState._checkPort` — method, private, строка 104; нет упоминания в импортирующем тесте
+- `_HomeScreenState._message` — method, private, строка 108; нет упоминания в импортирующем тесте
+- `_HomeScreenState._message` — method, private, строка 110; нет упоминания в импортирующем тесте
+- `_HomeScreenState._message` — method, private, строка 114; нет упоминания в импортирующем тесте
+- `_HomeScreenState.build` — method, public, строка 119; нет упоминания в импортирующем тесте
+- `_HomeScreenState.Scaffold` — method, public, строка 149; нет упоминания в импортирующем тесте
+- `_HomeScreenState.NavigationBar` — method, public, строка 186; нет упоминания в импортирующем тесте
+- `_DashboardPage._DashboardPage` — constructor, private, строка 202; нет упоминания в импортирующем тесте
+- `_DashboardPage.build` — method, public, строка 221; нет упоминания в импортирующем тесте
+- `_DashboardPage.AnimatedBuilder` — method, public, строка 222; нет упоминания в импортирующем тесте
+- `_DashboardPage.ListView` — method, public, строка 226; нет упоминания в импортирующем тесте
+- `_ConnectionsPage._ConnectionsPage` — constructor, private, строка 369; нет упоминания в импортирующем тесте
+- `_ConnectionsPage.build` — method, public, строка 388; нет упоминания в импортирующем тесте
+- `_ConnectionsPage.AnimatedBuilder` — method, public, строка 389; нет упоминания в импортирующем тесте
+- `_ConnectionsPage.ListView` — method, public, строка 393; нет упоминания в импортирующем тесте
+- `_ToolsPage._ToolsPage` — constructor, private, строка 457; нет упоминания в импортирующем тесте
+- `_ToolsPage.createState` — method, public, строка 461; нет упоминания в импортирующем тесте
+- `_ToolsPageState.initState` — method, public, строка 470; нет упоминания в импортирующем тесте
+- `_ToolsPageState.dispose` — method, public, строка 476; нет упоминания в импортирующем тесте
+- `_ToolsPageState._savePath` — method, private, строка 481; нет упоминания в импортирующем тесте
+- `_ToolsPageState._message` — method, private, строка 483; нет упоминания в импортирующем тесте
+- `_ToolsPageState._runStack` — method, private, строка 486; нет упоминания в импортирующем тесте
+- `_ToolsPageState._message` — method, private, строка 488; нет упоминания в импортирующем тесте
+- `_ToolsPageState._savePath` — method, private, строка 491; нет упоминания в импортирующем тесте
+- `_ToolsPageState.setState` — method, public, строка 492; нет упоминания в импортирующем тесте
+- `_ToolsPageState.setState` — method, public, строка 495; нет упоминания в импортирующем тесте
+- `_ToolsPageState._message` — method, private, строка 497; нет упоминания в импортирующем тесте
+- `_ToolsPageState.setState` — method, public, строка 499; нет упоминания в импортирующем тесте
+- `_ToolsPageState._message` — method, private, строка 500; нет упоминания в импортирующем тесте
+- `_ToolsPageState._message` — method, private, строка 506; нет упоминания в импортирующем тесте
+- `_ToolsPageState.build` — method, public, строка 511; нет упоминания в импортирующем тесте
+- `_ToolsPageState.AnimatedBuilder` — method, public, строка 512; нет упоминания в импортирующем тесте
+### `lib/screens/host_screen.dart` (61 деклараций)
+- `HostScreen.HostScreen` — constructor, public, строка 12; нет упоминания в импортирующем тесте
+- `HostScreen.createState` — method, public, строка 17; нет упоминания в импортирующем тесте
+- `_HostScreenState._server` — getter, private, строка 21; нет упоминания в импортирующем тесте
+- `_HostScreenState.initState` — method, public, строка 37; нет упоминания в импортирующем тесте
+- `_HostScreenState._loadSavedHostPort` — method, private, строка 39; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshAccessibility` — method, private, строка 41; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshIOSStatus` — method, private, строка 42; нет упоминания в импортирующем тесте
+- `_HostScreenState.didChangeAppLifecycleState` — method, public, строка 46; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshAccessibility` — method, private, строка 48; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshIOSStatus` — method, private, строка 49; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshAccessibility` — method, private, строка 53; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshIOSStatus` — method, private, строка 59; нет упоминания в импортирующем тесте
+- `_HostScreenState._loadIOSStatus` — method, private, строка 68; нет упоминания в импортирующем тесте
+- `_HostScreenState.setState` — method, public, строка 93; нет упоминания в импортирующем тесте
+- `_HostScreenState._loadSavedHostPort` — method, private, строка 103; нет упоминания в импортирующем тесте
+- `_HostScreenState._saveHostPort` — method, private, строка 114; нет упоминания в импортирующем тесте
+- `_HostScreenState.dispose` — method, public, строка 122; нет упоминания в импортирующем тесте
+- `_HostScreenState._start` — method, private, строка 129; нет упоминания в импортирующем тесте
+- `_HostScreenState._refreshIOSStatus` — method, private, строка 131; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 133; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 139; нет упоминания в импортирующем тесте
+- `_HostScreenState._saveHostPort` — method, private, строка 142; нет упоминания в импортирующем тесте
+- `_HostScreenState.setState` — method, public, строка 143; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 148; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 150; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 152; нет упоминания в импортирующем тесте
+- `_HostScreenState._stop` — method, private, строка 158; нет упоминания в импортирующем тесте
+- `_HostScreenState.setState` — method, public, строка 159; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 164; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 166; нет упоминания в импортирующем тесте
+- `_HostScreenState._copyToken` — method, private, строка 172; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 176; нет упоминания в импортирующем тесте
+- `_HostScreenState._copyUrls` — method, private, строка 179; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 183; нет упоминания в импортирующем тесте
+- `_HostScreenState._configureRemoteTerminal` — method, private, строка 186; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 190; нет упоминания в импортирующем тесте
+- `_HostScreenState.setState` — method, public, строка 191; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 197; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 201; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 205; нет упоминания в импортирующем тесте
+- `_HostScreenState._toggleCapture` — method, private, строка 209; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 211; нет упоминания в импортирующем тесте
+- `_HostScreenState.setState` — method, public, строка 214; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 219; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 221; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 225; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 228; нет упоминания в импортирующем тесте
+- `_HostScreenState._openAccessibility` — method, private, строка 234; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 237; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 239; нет упоминания в импортирующем тесте
+- `_HostScreenState._toast` — method, private, строка 243; нет упоминания в импортирующем тесте
+- `_HostScreenState.build` — method, public, строка 249; нет упоминания в импортирующем тесте
+- `_HostScreenState.AnimatedBuilder` — method, public, строка 250; нет упоминания в импортирующем тесте
+- `_HostScreenState.ListView` — method, public, строка 254; нет упоминания в импортирующем тесте
+- `_HostScreenState.SizedBox` — method, public, строка 349; нет упоминания в импортирующем тесте
+- `_HostScreenState.Center` — method, public, строка 479; нет упоминания в импортирующем тесте
+- `_HostScreenState.Row` — method, public, строка 493; нет упоминания в импортирующем тесте
+- `_HostScreenState._sectionTitle` — method, private, строка 513; нет упоминания в импортирующем тесте
+- `_StatusPill._StatusPill` — constructor, private, строка 520; нет упоминания в импортирующем тесте
+- `_StatusPill.build` — method, public, строка 524; нет упоминания в импортирующем тесте
+- `_StatusPill.Container` — method, public, строка 526; нет упоминания в импортирующем тесте
+### `lib/screens/mirror_screen.dart` (16 деклараций)
+- `MirrorScreen.MirrorScreen` — constructor, public, строка 9; нет упоминания в импортирующем тесте
+- `MirrorScreen.createState` — method, public, строка 12; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._command` — getter, private, строка 21; нет упоминания в импортирующем тесте
+- `_MirrorScreenState.dispose` — method, public, строка 31; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._copyCommand` — method, private, строка 36; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 38; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._run` — method, private, строка 41; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 43; нет упоминания в импортирующем тесте
+- `_MirrorScreenState.setState` — method, public, строка 46; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 54; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 56; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 58; нет упоминания в импортирующем тесте
+- `_MirrorScreenState._message` — method, private, строка 64; нет упоминания в импортирующем тесте
+- `_MirrorScreenState.build` — method, public, строка 69; нет упоминания в импортирующем тесте
+- `_MirrorScreenState.Scaffold` — method, public, строка 70; нет упоминания в импортирующем тесте
+- `_MirrorScreenState.SizedBox` — method, public, строка 128; нет упоминания в импортирующем тесте
+### `lib/screens/pin_gate.dart` (12 деклараций)
+- `PinGateScreen.PinGateScreen` — constructor, public, строка 6; нет упоминания в импортирующем тесте
+- `PinGateScreen.createState` — method, public, строка 11; нет упоминания в импортирующем тесте
+- `_PinGateScreenState._isSetup` — getter, private, строка 20; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.dispose` — method, public, строка 24; нет упоминания в импортирующем тесте
+- `_PinGateScreenState._submit` — method, private, строка 30; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.setState` — method, public, строка 32; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.ArgumentError` — method, public, строка 39; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.ArgumentError` — method, public, строка 42; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.setState` — method, public, строка 51; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.build` — method, public, строка 58; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.Scaffold` — method, public, строка 60; нет упоминания в импортирующем тесте
+- `_PinGateScreenState.SizedBox` — method, public, строка 135; нет упоминания в импортирующем тесте
+### `lib/screens/profile_editor.dart` (9 деклараций)
+- `ProfileEditResult.ProfileEditResult` — constructor, public, строка 6; нет упоминания в импортирующем тесте
+- `ProfileEditorDialog.ProfileEditorDialog` — constructor, public, строка 17; нет упоминания в импортирующем тесте
+- `ProfileEditorDialog.createState` — method, public, строка 21; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState.initState` — method, public, строка 37; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState.dispose` — method, public, строка 49; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState._validatePort` — method, private, строка 58; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState._save` — method, private, строка 64; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState.build` — method, public, строка 93; нет упоминания в импортирующем тесте
+- `_ProfileEditorDialogState.AlertDialog` — method, public, строка 95; нет упоминания в импортирующем тесте
+### `lib/screens/remote_tools_screen.dart` (149 деклараций)
+- `RemoteToolsScreen.RemoteToolsScreen` — constructor, public, строка 17; нет упоминания в импортирующем тесте
+- `RemoteToolsScreen.createState` — method, public, строка 20; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.initState` — method, public, строка 78; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._loadSavedHostUrl` — method, private, строка 84; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._loadCachedFiles` — method, private, строка 92; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._loadCachedFiles` — method, private, строка 94; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._hostOrigin` — method, private, строка 100; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._filesCacheFile` — method, private, строка 114; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.File` — method, public, строка 116; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._loadCachedFiles` — method, private, строка 119; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 127; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._saveFilesCache` — method, private, строка 138; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._saveHostUrl` — method, private, строка 150; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.dispose` — method, public, строка 162; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.unawaited` — method, public, строка 183; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._connect` — method, private, строка 187; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 191; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 195; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._saveHostUrl` — method, private, строка 201; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 202; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 219; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._refreshFiles` — method, private, строка 225; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 226; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 230; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 235; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._disconnect` — method, private, строка 241; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 275; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._remoteKeyAlias` — method, private, строка 278; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 297; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._flushPendingUi` — method, private, строка 302; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 306; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._onServerEvent` — method, private, строка 324; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 329; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.unawaited` — method, public, строка 347; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 357; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 370; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 376; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueUiFlush` — method, private, строка 388; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._runMacro` — method, private, строка 391; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 394; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 397; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 399; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendClipboard` — method, private, строка 405; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 410; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 412; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._readClipboard` — method, private, строка 416; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 423; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 425; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._refreshFiles` — method, private, строка 429; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 445; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 450; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._saveFilesCache` — method, private, строка 456; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._updateTransferProgress` — method, private, строка 477; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._updateTransferStatus` — method, private, строка 491; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 493; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._formatTransferBytes` — method, private, строка 496; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._uploadFile` — method, private, строка 507; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.FileSystemException` — method, public, строка 537; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 541; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 560; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 562; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 566; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 568; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 578; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._localDownloadDirectory` — method, private, строка 588; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Directory` — method, public, строка 593; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._downloadFile` — method, private, строка 596; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 599; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 615; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 617; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 619; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 622; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._cancelActiveTransfer` — method, private, строка 631; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 638; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 642; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._adaptScreenToPhone` — method, private, строка 646; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 654; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 657; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 659; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._restoreScreenResolution` — method, private, строка 665; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 668; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 671; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 673; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._runTerminalCommand` — method, private, строка 679; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 686; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 695; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendKeyboardText` — method, private, строка 701; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 708; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.StateError` — method, public, строка 717; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 738; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 740; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 743; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._remoteKeyName` — method, private, строка 747; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._applyVirtualKey` — method, private, строка 749; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 764; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendKeyboardText` — method, private, строка 772; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 795; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._toast` — method, private, строка 819; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._onPointerDown` — method, private, строка 824; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._mapSurfaceToDesktop` — method, private, строка 847; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Offset` — method, public, строка 869; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueDirectMove` — method, private, строка 875; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._flushDirectMove` — method, private, строка 884; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadMessage` — method, private, строка 893; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueScroll` — method, private, строка 900; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._onPointerMove` — method, private, строка 913; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueTrackpadMove` — method, private, строка 930; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueDirectMove` — method, private, строка 932; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueScroll` — method, private, строка 940; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadMessage` — method, private, строка 944; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.unawaited` — method, public, строка 947; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadClick` — method, private, строка 952; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.unawaited` — method, public, строка 955; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._queueTrackpadMove` — method, private, строка 960; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadMessage` — method, private, строка 971; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._onPointerUp` — method, private, строка 975; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadClick` — method, private, строка 991; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendDirectClick` — method, private, строка 994; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._flushDirectMove` — method, private, строка 997; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendTrackpadClick` — method, private, строка 1003; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendDirectClick` — method, private, строка 1006; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._flushDirectMove` — method, private, строка 1009; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._onPointerCancel` — method, private, строка 1017; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._sendDirectClick` — method, private, строка 1035; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.unawaited` — method, public, строка 1042; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._connectionCard` — method, private, строка 1057; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Card` — method, public, строка 1061; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._telemetryChip` — method, private, строка 1143; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildRemotePanel` — method, private, строка 1145; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.ListView` — method, public, строка 1146; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._macroCard` — method, private, строка 1184; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildClipboardPanel` — method, private, строка 1192; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildFilesPanel` — method, private, строка 1203; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Card` — method, public, строка 1254; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildTerminalPanel` — method, private, строка 1265; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Center` — method, public, строка 1294; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._screenSurface` — method, private, строка 1305; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Center` — method, public, строка 1310; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.LayoutBuilder` — method, public, строка 1321; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Listener` — method, public, строка 1326; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._openFullscreenViewer` — method, private, строка 1363; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._openKeyboardOverlay` — method, private, строка 1385; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildScreenPreview` — method, private, строка 1401; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Padding` — method, public, строка 1402; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.setState` — method, public, строка 1420; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState._buildKeyboardPanel` — method, private, строка 1445; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.build` — method, public, строка 1469; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.DefaultTabController` — method, public, строка 1470; нет упоминания в импортирующем тесте
+- `_RemoteToolsScreenState.Column` — method, public, строка 1481; нет упоминания в импортирующем тесте
+### `lib/screens/session_screen.dart` (33 деклараций)
+- `SessionScreen.SessionScreen` — constructor, public, строка 16; нет упоминания в импортирующем тесте
+- `SessionScreen.createState` — method, public, строка 21; нет упоминания в импортирующем тесте
+- `_SessionScreenState._hasEmbeddedWebView` — getter, private, строка 32; нет упоминания в импортирующем тесте
+- `_SessionScreenState.initState` — method, public, строка 36; нет упоминания в импортирующем тесте
+- `_SessionScreenState.unawaited` — method, public, строка 40; нет упоминания в импортирующем тесте
+- `_SessionScreenState.unawaited` — method, public, строка 42; нет упоминания в импортирующем тесте
+- `_SessionScreenState._initializeWebView` — method, private, строка 46; нет упоминания в импортирующем тесте
+- `_SessionScreenState.setState` — method, public, строка 62; нет упоминания в импортирующем тесте
+- `_SessionScreenState.setState` — method, public, строка 81; нет упоминания в импортирующем тесте
+- `_SessionScreenState.dispose` — method, public, строка 90; нет упоминания в импортирующем тесте
+- `_SessionScreenState.unawaited` — method, public, строка 93; нет упоминания в импортирующем тесте
+- `_SessionScreenState._toggleOrientation` — method, private, строка 98; нет упоминания в импортирующем тесте
+- `_SessionScreenState._showMessage` — method, private, строка 100; нет упоминания в импортирующем тесте
+- `_SessionScreenState._goBack` — method, private, строка 111; нет упоминания в импортирующем тесте
+- `_SessionScreenState._showMessage` — method, private, строка 120; нет упоминания в импортирующем тесте
+- `_SessionScreenState._modifierFlags` — method, private, строка 124; нет упоминания в импортирующем тесте
+- `_SessionScreenState._dispatchKey` — method, private, строка 131; нет упоминания в импортирующем тесте
+- `_SessionScreenState._showMessage` — method, private, строка 160; нет упоминания в импортирующем тесте
+- `_SessionScreenState._onVirtualKey` — method, private, строка 164; нет упоминания в импортирующем тесте
+- `_SessionScreenState.setState` — method, public, строка 166; нет упоминания в импортирующем тесте
+- `_SessionScreenState._dispatchKey` — method, private, строка 185; нет упоминания в импортирующем тесте
+- `_SessionScreenState._dispatchKey` — method, private, строка 188; нет упоминания в импортирующем тесте
+- `_SessionScreenState._dispatchKey` — method, private, строка 189; нет упоминания в импортирующем тесте
+- `_SessionScreenState._dispatchKey` — method, private, строка 191; нет упоминания в импортирующем тесте
+- `_SessionScreenState._sendText` — method, private, строка 197; нет упоминания в импортирующем тесте
+- `_SessionScreenState._showMessage` — method, private, строка 231; нет упоминания в импортирующем тесте
+- `_SessionScreenState.build` — method, public, строка 236; нет упоминания в импортирующем тесте
+- `_SessionScreenState.Scaffold` — method, public, строка 238; нет упоминания в импортирующем тесте
+- `_SessionScreenState.Scaffold` — method, public, строка 278; нет упоминания в импортирующем тесте
+- `_SessionScreenState.Center` — method, public, строка 284; нет упоминания в импортирующем тесте
+- `_SessionScreenState.setState` — method, public, строка 332; нет упоминания в импортирующем тесте
+- `_SessionScreenState._sessionAction` — method, private, строка 360; нет упоминания в импортирующем тесте
+- `_SessionScreenState.Material` — method, public, строка 361; нет упоминания в импортирующем тесте
+### `lib/services/app_storage.dart` (36 деклараций)
+- `AppStorage.AppStorage` — constructor, public, строка 12; упоминается в тесте
+- `AppStorage.profiles` — getter, public, строка 24; упоминается в тесте
+- `AppStorage.isUnlocked` — getter, public, строка 26; упоминается в тесте
+- `AppStorage.hasPin` — getter, public, строка 27; упоминается в тесте
+- `AppStorage.dataDirectory` — getter, public, строка 28; нет упоминания в импортирующем тесте
+- `AppStorage.deviceRole` — getter, public, строка 29; нет упоминания в импортирующем тесте
+- `AppStorage.serverBundlePath` — getter, public, строка 30; нет упоминания в импортирующем тесте
+- `AppStorage.initialize` — method, public, строка 32; упоминается в тесте
+- `AppStorage._profilesFile` — getter, private, строка 60; нет упоминания в импортирующем тесте
+- `AppStorage._vaultFile` — getter, private, строка 62; нет упоминания в импортирующем тесте
+- `AppStorage._settingsFile` — getter, private, строка 63; нет упоминания в импортирующем тесте
+- `AppStorage._resolveDataDirectory` — method, private, строка 65; нет упоминания в импортирующем тесте
+- `AppStorage.Directory` — method, public, строка 82; упоминается в тесте
+- `AppStorage.Directory` — method, public, строка 90; упоминается в тесте
+- `AppStorage._deriveKey` — method, private, строка 93; нет упоминания в импортирующем тесте
+- `AppStorage._encrypt` — method, private, строка 102; нет упоминания в импортирующем тесте
+- `AppStorage._decrypt` — method, private, строка 116; нет упоминания в импортирующем тесте
+- `AppStorage.createPin` — method, public, строка 130; упоминается в тесте
+- `AppStorage.ArgumentError` — method, public, строка 132; нет упоминания в импортирующем тесте
+- `AppStorage._saveVault` — method, private, строка 147; нет упоминания в импортирующем тесте
+- `AppStorage.notifyListeners` — method, public, строка 148; нет упоминания в импортирующем тесте
+- `AppStorage.unlock` — method, public, строка 151; упоминается в тесте
+- `AppStorage.notifyListeners` — method, public, строка 163; нет упоминания в импортирующем тесте
+- `AppStorage.lock` — method, public, строка 171; упоминается в тесте
+- `AppStorage.notifyListeners` — method, public, строка 173; нет упоминания в импортирующем тесте
+- `AppStorage.saveProfile` — method, public, строка 176; упоминается в тесте
+- `AppStorage.notifyListeners` — method, public, строка 187; нет упоминания в импортирующем тесте
+- `AppStorage.deleteProfile` — method, public, строка 190; нет упоминания в импортирующем тесте
+- `AppStorage.notifyListeners` — method, public, строка 200; нет упоминания в импортирующем тесте
+- `AppStorage.saveProfileToken` — method, public, строка 203; упоминается в тесте
+- `AppStorage._saveVault` — method, private, строка 213; нет упоминания в импортирующем тесте
+- `AppStorage.readProfileToken` — method, public, строка 216; упоминается в тесте
+- `AppStorage._decrypt` — method, private, строка 222; нет упоминания в импортирующем тесте
+- `AppStorage.updateSettings` — method, public, строка 225; нет упоминания в импортирующем тесте
+- `AppStorage.notifyListeners` — method, public, строка 229; нет упоминания в импортирующем тесте
+- `AppStorage._saveVault` — method, private, строка 232; нет упоминания в импортирующем тесте
+### `lib/services/connection_service.dart` (17 деклараций)
+- `PortCheckResult.PortCheckResult` — constructor, public, строка 5; нет упоминания в импортирующем тесте
+- `ConnectionService.checkPort` — method, public, строка 12; упоминается в тесте
+- `ConnectionService.PortCheckResult` — method, public, строка 19; нет упоминания в импортирующем тесте
+- `ConnectionService.PortCheckResult` — method, public, строка 22; нет упоминания в импортирующем тесте
+- `ConnectionService.openInSystemBrowser` — method, public, строка 28; нет упоминания в импортирующем тесте
+- `ConnectionService.UnsupportedError` — method, public, строка 80; нет упоминания в импортирующем тесте
+- `ConnectionService.runDockerCompose` — method, public, строка 83; нет упоминания в импортирующем тесте
+- `ConnectionService.UnsupportedError` — method, public, строка 85; нет упоминания в импортирующем тесте
+- `ConnectionService.FileSystemException` — method, public, строка 90; нет упоминания в импортирующем тесте
+- `ConnectionService.StateError` — method, public, строка 103; нет упоминания в импортирующем тесте
+- `ConnectionService._firstExistingExecutable` — method, private, строка 112; нет упоминания в импортирующем тесте
+- `ConnectionService.runScrcpy` — method, public, строка 126; нет упоминания в импортирующем тесте
+- `ConnectionService.UnsupportedError` — method, public, строка 133; нет упоминания в импортирующем тесте
+- `ConnectionService._firstExistingExecutable` — method, private, строка 144; нет упоминания в импортирующем тесте
+- `ConnectionService._firstExistingExecutable` — method, private, строка 158; нет упоминания в импортирующем тесте
+- `ConnectionService.launchMoonlight` — method, public, строка 165; нет упоминания в импортирующем тесте
+- `ConnectionService.UnsupportedError` — method, public, строка 167; нет упоминания в импортирующем тесте
+### `lib/services/host_platform_bridge.dart` (27 деклараций)
+- `HydraScreenFrame.HydraScreenFrame` — constructor, public, строка 7; нет упоминания в импортирующем тесте
+- `HydraCaptureStatus.HydraCaptureStatus` — constructor, public, строка 14; нет упоминания в импортирующем тесте
+- `HydraPickedFile.HydraPickedFile` — constructor, public, строка 21; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.isSupported` — getter, public, строка 36; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.isIOS` — getter, public, строка 38; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.supportsKeepScreenOn` — getter, public, строка 39; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.supportsStreamingFilePicker` — getter, public, строка 40; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.checkIOSJailbreak` — method, public, строка 43; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.screenFrames` — getter, public, строка 54; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.HydraScreenFrame` — method, public, строка 63; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.HydraScreenFrame` — method, public, строка 66; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.FormatException` — method, public, строка 68; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.captureStatuses` — getter, public, строка 70; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.HydraCaptureStatus` — method, public, строка 76; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.getAndroidTelemetry` — method, public, строка 83; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.setKeepScreenOn` — method, public, строка 95; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.isAccessibilityEnabled` — method, public, строка 106; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.openAccessibilitySettings` — method, public, строка 117; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.requestScreenCapture` — method, public, строка 124; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.stopScreenCapture` — method, public, строка 129; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.dispatchGesture` — method, public, строка 134; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.performGlobalAction` — method, public, строка 154; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.setFocusedText` — method, public, строка 159; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.pickUploadFile` — method, public, строка 167; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.HydraPickedFile` — method, public, строка 175; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.clearPickedFileTemp` — method, public, строка 178; нет упоминания в импортирующем тесте
+- `HostPlatformBridge.downloadsDirectory` — method, public, строка 189; нет упоминания в импортирующем тесте
+### `lib/services/host_server.dart` (430 деклараций)
+- `_CommandResult._CommandResult` — constructor, private, строка 17; нет упоминания в импортирующем тесте
+- `_ProcessOutcome._ProcessOutcome` — constructor, private, строка 24; нет упоминания в импортирующем тесте
+- `<top-level>._runBoundedProcess` — function, private, строка 37; нет упоминания в импортирующем тесте
+- `<top-level>._ProcessOutcome` — function, private, строка 105; нет упоминания в импортирующем тесте
+- `<top-level>._convertKWinRawToJpegInBackground` — function, private, строка 161; нет упоминания в импортирующем тесте
+- `<top-level>._prepareFrameForWire` — function, private, строка 193; нет упоминания в импортирующем тесте
+- `<top-level>.jsonEncode` — function, public, строка 224; упоминается в тесте
+- `<top-level>.StateError` — function, public, строка 238; нет упоминания в импортирующем тесте
+- `<top-level>.jsonEncode` — function, public, строка 242; упоминается в тесте
+- `HydraHostLogEntry.HydraHostLogEntry` — constructor, public, строка 260; нет упоминания в импортирующем тесте
+- `HydraHostLogEntry.timeLabel` — getter, public, строка 265; нет упоминания в импортирующем тесте
+- `HydraHostServer.HydraHostServer` — constructor, public, строка 279; упоминается в тесте
+- `HydraHostServer.HydraHostTelemetryCollector` — method, public, строка 291; нет упоминания в импортирующем тесте
+- `HydraHostServer.isRunning` — getter, public, строка 314; упоминается в тесте
+- `HydraHostServer.captureEnabled` — getter, public, строка 316; нет упоминания в импортирующем тесте
+- `HydraHostServer.remoteTerminalEnabled` — getter, public, строка 317; нет упоминания в импортирующем тесте
+- `HydraHostServer.token` — getter, public, строка 318; упоминается в тесте
+- `HydraHostServer.port` — getter, public, строка 319; упоминается в тесте
+- `HydraHostServer.clientCount` — getter, public, строка 320; нет упоминания в импортирующем тесте
+- `HydraHostServer.hostName` — getter, public, строка 321; нет упоминания в импортирующем тесте
+- `HydraHostServer.dropDirectoryPath` — getter, public, строка 322; нет упоминания в импортирующем тесте
+- `HydraHostServer.operatingSystem` — getter, public, строка 323; нет упоминания в импортирующем тесте
+- `HydraHostServer.uptime` — getter, public, строка 324; нет упоминания в импортирующем тесте
+- `HydraHostServer.logs` — getter, public, строка 325; нет упоминания в импортирующем тесте
+- `HydraHostServer.start` — method, public, строка 327; упоминается в тесте
+- `HydraHostServer.UnsupportedError` — method, public, строка 332; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 365; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 371; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 374; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 383; нет упоминания в импортирующем тесте
+- `HydraHostServer.stop` — method, public, строка 386; упоминается в тесте
+- `HydraHostServer._addLog` — method, private, строка 400; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 438; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 444; нет упоминания в импортирующем тесте
+- `HydraHostServer.setScreenCaptureEnabled` — method, public, строка 451; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastJson` — method, private, строка 464; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 465; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 466; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastJson` — method, private, строка 480; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 486; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 491; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 504; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 511; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureDesktopFrame` — method, private, строка 518; нет упоминания в импортирующем тесте
+- `HydraHostServer._scheduleNextDesktopCapture` — method, private, строка 520; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 521; нет упоминания в импортирующем тесте
+- `HydraHostServer.UnsupportedError` — method, public, строка 526; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastJson` — method, private, строка 528; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 529; нет упоминания в импортирующем тесте
+- `HydraHostServer.localAccessUrls` — method, public, строка 533; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 554; нет упоминания в импортирующем тесте
+- `HydraHostServer.localLoopbackUrl` — getter, public, строка 562; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleRequestGuarded` — method, private, строка 569; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleRequest` — method, private, строка 571; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 576; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleRequest` — method, private, строка 595; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 604; нет упоминания в импортирующем тесте
+- `HydraHostServer._acceptClient` — method, private, строка 614; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 616; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleListFiles` — method, private, строка 650; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleUploadStatus` — method, private, строка 654; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleUpload` — method, private, строка 658; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleCancelUpload` — method, private, строка 662; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleDownload` — method, private, строка 666; нет упоминания в импортирующем тесте
+- `HydraHostServer._isAuthorized` — method, private, строка 676; нет упоминания в импортирующем тесте
+- `HydraHostServer._constantTimeEquals` — method, private, строка 689; нет упоминания в импортирующем тесте
+- `HydraHostServer._constantTimeEquals` — method, private, строка 692; нет упоминания в импортирующем тесте
+- `HydraHostServer._generateToken` — method, private, строка 705; нет упоминания в импортирующем тесте
+- `HydraHostServer._acceptClient` — method, private, строка 713; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 719; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 726; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 728; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 729; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleClientMessage` — method, private, строка 737; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 739; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 747; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 748; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 749; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 750; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 756; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 758; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 759; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 760; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 764; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleClientMessage` — method, private, строка 767; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 769; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 784; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 795; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 798; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 802; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 813; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 817; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 821; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 831; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 835; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 839; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 848; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 852; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 862; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 866; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 882; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 889; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 893; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 908; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 911; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 918; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 928; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 930; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 934; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 947; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 954; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 958; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleGesture` — method, private, строка 966; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleGlobalAction` — method, private, строка 969; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 980; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 989; нет упоминания в импортирующем тесте
+- `HydraHostServer._runRemoteTerminal` — method, private, строка 996; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 999; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1002; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 1003; нет упоминания в импортирующем тесте
+- `HydraHostServer.configureRemoteTerminal` — method, public, строка 1013; упоминается в тесте
+- `HydraHostServer.UnsupportedError` — method, public, строка 1021; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1033; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 1034; нет упоминания в импортирующем тесте
+- `HydraHostServer.ArgumentError` — method, public, строка 1039; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1055; нет упоминания в импортирующем тесте
+- `HydraHostServer.notifyListeners` — method, public, строка 1059; нет упоминания в импортирующем тесте
+- `HydraHostServer._verifyTerminalPassword` — method, private, строка 1062; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1084; нет упоминания в импортирующем тесте
+- `HydraHostServer._constantTimeBytesEqual` — method, private, строка 1092; нет упоминания в импортирующем тесте
+- `HydraHostServer._runRemoteTerminal` — method, private, строка 1103; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1108; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 1109; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1118; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1123; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1124; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1134; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1139; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1143; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1163; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1170; нет упоминания в импортирующем тесте
+- `HydraHostServer.emitOutput` — method, public, строка 1177; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 1185; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 1194; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1248; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1249; нет упоминания в импортирующем тесте
+- `HydraHostServer.finish` — method, public, строка 1255; нет упоминания в импортирующем тесте
+- `HydraHostServer.applyPhoneResolution` — method, public, строка 1263; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1269; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1274; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1280; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1290; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1431; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1446; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1456; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1458; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1462; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1468; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1473; нет упоминания в импортирующем тесте
+- `HydraHostServer._normaliseKscreenRotation` — method, private, строка 1477; нет упоминания в импортирующем тесте
+- `HydraHostServer.restoreOriginalResolution` — method, public, строка 1502; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1507; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1510; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 1522; нет упоминания в импортирующем тесте
+- `HydraHostServer._reply` — method, private, строка 1533; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 1534; нет упоминания в импортирующем тесте
+- `HydraHostServer._injectKey` — method, private, строка 1537; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1539; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1547; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1556; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1558; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1567; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1577; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1582; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1588; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 1599; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1601; нет упоминания в импортирующем тесте
+- `HydraHostServer._injectText` — method, private, строка 1607; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1610; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1621; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1632; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1634; нет упоминания в импортирующем тесте
+- `HydraHostServer._runPowerShell` — method, private, строка 1642; нет упоминания в импортирующем тесте
+- `HydraHostServer._runAppleScript` — method, private, строка 1651; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1656; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeClipboard` — method, private, строка 1662; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1665; нет упоминания в импортирующем тесте
+- `HydraHostServer._runPowerShell` — method, private, строка 1680; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeProcessStdin` — method, private, строка 1686; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1688; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeXclipClipboard` — method, private, строка 1697; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 1708; нет упоминания в импортирующем тесте
+- `HydraHostServer.unawaited` — method, public, строка 1712; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1725; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1732; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1738; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1740; нет упоминания в импортирующем тесте
+- `HydraHostServer._readClipboard` — method, private, строка 1744; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1747; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1757; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1772; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1777; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1782; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1797; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 1812; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1814; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1816; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1822; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeProcessStdin` — method, private, строка 1828; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1845; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1852; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1855; нет упоминания в импортирующем тесте
+- `HydraHostServer._restartLinuxSystemdUnit` — method, private, строка 1862; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1913; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 1928; нет упоминания в импортирующем тесте
+- `HydraHostServer.normaliseExecutableName` — method, public, строка 1938; нет упоминания в импортирующем тесте
+- `HydraHostServer._restartLinuxProcessByName` — method, private, строка 1997; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2026; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2035; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2046; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2068; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2073; нет упоминания в импортирующем тесте
+- `HydraHostServer._executeMacro` — method, private, строка 2080; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2082; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2112; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2123; нет упоминания в импортирующем тесте
+- `HydraHostServer._runAppleScript` — method, private, строка 2131; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2156; нет упоминания в импортирующем тесте
+- `HydraHostServer._runPowerShell` — method, private, строка 2162; нет упоминания в импортирующем тесте
+- `HydraHostServer._runFirstAvailable` — method, private, строка 2175; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2191; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2197; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2201; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2215; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2220; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2229; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2234; нет упоминания в импортирующем тесте
+- `HydraHostServer._runProcess` — method, private, строка 2238; нет упоминания в импортирующем тесте
+- `HydraHostServer._runProcess` — method, private, строка 2242; нет упоминания в импортирующем тесте
+- `HydraHostServer._runProcess` — method, private, строка 2244; нет упоминания в импортирующем тесте
+- `HydraHostServer._runAppleScript` — method, private, строка 2248; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2255; нет упоминания в импортирующем тесте
+- `HydraHostServer._runFirstAvailable` — method, private, строка 2258; нет упоминания в импортирующем тесте
+- `HydraHostServer._moveMouseAbsolute` — method, private, строка 2274; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2284; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2289; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2296; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2302; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2307; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 2317; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2319; нет упоминания в импортирующем тесте
+- `HydraHostServer._moveMouse` — method, private, строка 2325; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2328; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2333; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2339; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2344; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 2362; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2364; нет упоминания в импортирующем тесте
+- `HydraHostServer._clickMouse` — method, private, строка 2370; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2379; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2381; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2386; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2392; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2394; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2405; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2429; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 2441; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2443; нет упоминания в импортирующем тесте
+- `HydraHostServer._scrollMouse` — method, private, строка 2449; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2452; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2464; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2473; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2478; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 2491; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2493; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendWindowsCombo` — method, private, строка 2499; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2502; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2507; нет упоминания в импортирующем тесте
+- `HydraHostServer._tryCliclick` — method, private, строка 2511; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2530; нет упоминания в импортирующем тесте
+- `HydraHostServer._runAppleScript` — method, private, строка 2539; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2554; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2561; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2566; нет упоминания в импортирующем тесте
+- `HydraHostServer._runJxa` — method, private, строка 2570; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2587; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2594; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2599; нет упоминания в импортирующем тесте
+- `HydraHostServer._appleScriptTextExpression` — method, private, строка 2603; нет упоминания в импортирующем тесте
+- `HydraHostServer.flush` — method, public, строка 2607; упоминается в тесте
+- `HydraHostServer.flush` — method, public, строка 2620; упоминается в тесте
+- `HydraHostServer.flush` — method, public, строка 2623; упоминается в тесте
+- `HydraHostServer.flush` — method, public, строка 2629; упоминается в тесте
+- `HydraHostServer._macVirtualKey` — method, private, строка 2633; нет упоминания в импортирующем тесте
+- `HydraHostServer._runPowerShell` — method, private, строка 2759; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2785; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2787; нет упоминания в импортирующем тесте
+- `HydraHostServer._utf16Le` — method, private, строка 2791; нет упоминания в импортирующем тесте
+- `HydraHostServer._runProcess` — method, private, строка 2795; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2800; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2805; нет упоминания в импортирующем тесте
+- `HydraHostServer._fromProcess` — method, private, строка 2809; нет упоминания в импортирующем тесте
+- `HydraHostServer._CommandResult` — method, private, строка 2817; нет упоминания в импортирующем тесте
+- `HydraHostServer._linuxKeyCode` — method, private, строка 2826; нет упоминания в импортирующем тесте
+- `HydraHostServer._windowsVirtualKey` — method, private, строка 2944; нет упоминания в импортирующем тесте
+- `HydraHostServer._resolveDropDirectory` — method, private, строка 3034; нет упоминания в импортирующем тесте
+- `HydraHostServer.Directory` — method, public, строка 3038; упоминается в тесте
+- `HydraHostServer.Directory` — method, public, строка 3045; упоминается в тесте
+- `HydraHostServer._safeFileName` — method, private, строка 3050; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3078; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3085; нет упоминания в импортирующем тесте
+- `HydraHostServer._partialUploadFile` — method, private, строка 3099; нет упоминания в импортирующем тесте
+- `HydraHostServer.File` — method, public, строка 3100; упоминается в тесте
+- `HydraHostServer._uploadMetadataFile` — method, private, строка 3102; нет упоминания в импортирующем тесте
+- `HydraHostServer._completedUploadMetadataFile` — method, private, строка 3106; нет упоминания в импортирующем тесте
+- `HydraHostServer._readUploadMetadata` — method, private, строка 3110; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeUploadMetadata` — method, private, строка 3126; нет упоминания в импортирующем тесте
+- `HydraHostServer._requiredUploadId` — method, private, строка 3136; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3141; нет упоминания в импортирующем тесте
+- `HydraHostServer._parseNonNegativeInt` — method, private, строка 3146; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3149; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleListFiles` — method, private, строка 3154; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3184; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3191; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleUploadStatus` — method, private, строка 3205; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3232; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3247; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3254; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeUploadMetadata` — method, private, строка 3270; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3272; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3284; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3296; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3307; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3314; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3322; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3328; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleUpload` — method, private, строка 3343; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3366; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3372; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3396; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeUploadMetadata` — method, private, строка 3415; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3417; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3430; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3443; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3451; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeUploadMetadata` — method, private, строка 3460; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3467; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3479; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3488; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3507; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3539; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3551; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3562; нет упоминания в импортирующем тесте
+- `HydraHostServer._writeUploadMetadata` — method, private, строка 3571; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3577; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3578; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3586; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3603; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3621; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3627; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3646; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3652; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3672; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleCancelUpload` — method, private, строка 3687; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3697; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3708; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3723; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3729; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3735; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3747; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3752; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3757; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3763; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleDownload` — method, private, строка 3775; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3784; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3846; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3852; нет упоминания в импортирующем тесте
+- `HydraHostServer._jsonResponse` — method, private, строка 3863; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleGesture` — method, private, строка 3875; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3880; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 3884; нет упоминания в импортирующем тесте
+- `HydraHostServer._normalisedCoordinate` — method, private, строка 3896; нет упоминания в импортирующем тесте
+- `HydraHostServer._normalisedCoordinate` — method, private, строка 3899; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3902; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3904; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3916; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 3920; нет упоминания в импортирующем тесте
+- `HydraHostServer._normalisedCoordinate` — method, private, строка 3923; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3925; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3928; нет упоминания в импортирующем тесте
+- `HydraHostServer._handleGlobalAction` — method, private, строка 3934; нет упоминания в импортирующем тесте
+- `HydraHostServer.FormatException` — method, public, строка 3941; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3945; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 3949; нет упоминания в импортирующем тесте
+- `HydraHostServer._telemetry` — method, private, строка 3952; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTelemetryToSocket` — method, private, строка 3964; нет упоминания в импортирующем тесте
+- `HydraHostServer._refreshTelemetryMetrics` — method, private, строка 3965; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 3967; нет упоминания в импортирующем тесте
+- `HydraHostServer._refreshTelemetryMetrics` — method, private, строка 3970; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 3978; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastTelemetry` — method, private, строка 3989; нет упоминания в импортирующем тесте
+- `HydraHostServer._refreshTelemetryMetrics` — method, private, строка 3994; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastJson` — method, private, строка 3996; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastJson` — method, private, строка 4003; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastEncoded` — method, private, строка 4014; нет упоминания в импортирующем тесте
+- `HydraHostServer._sendTo` — method, private, строка 4024; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4032; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastEncoded` — method, private, строка 4041; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 4043; нет упоминания в импортирующем тесте
+- `HydraHostServer._scheduleNextDesktopCapture` — method, private, строка 4047; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureDesktopFrame` — method, private, строка 4053; нет упоминания в импортирующем тесте
+- `HydraHostServer._scheduleNextDesktopCapture` — method, private, строка 4054; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureDesktopFrame` — method, private, строка 4058; нет упоминания в импортирующем тесте
+- `HydraHostServer.ProcessException` — method, public, строка 4094; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4100; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureLinuxDesktopFrame` — method, private, строка 4105; нет упоминания в импортирующем тесте
+- `HydraHostServer.ProcessException` — method, public, строка 4121; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4129; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 4138; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 4143; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureLinuxDesktopFrame` — method, private, строка 4150; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4168; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4182; нет упоминания в импортирующем тесте
+- `HydraHostServer.ProcessException` — method, public, строка 4207; нет упоминания в импортирующем тесте
+- `HydraHostServer._broadcastFrame` — method, private, строка 4215; нет упоминания в импортирующем тесте
+- `HydraHostServer._captureKWinScreenShot2` — method, private, строка 4221; нет упоминания в импортирующем тесте
+- `HydraHostServer.readNumber` — method, public, строка 4245; нет упоминания в импортирующем тесте
+- `HydraHostServer._addLog` — method, private, строка 4297; нет упоминания в импортирующем тесте
+- `HydraHostServer.dispose` — method, public, строка 4460; упоминается в тесте
+- `HydraHostServer.unawaited` — method, public, строка 4464; нет упоминания в импортирующем тесте
+### `lib/services/host_telemetry.dart` (9 деклараций)
+- `HydraHostTelemetryCollector.collect` — method, public, строка 13; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector._collectLinux` — method, private, строка 62; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector._readLinuxTemperatures` — method, private, строка 105; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector.readTemperatureFile` — method, public, строка 108; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector.isCpuSensor` — method, public, строка 120; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector.readTemperatureFile` — method, public, строка 143; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector._collectWindows` — method, private, строка 174; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector._collectMacOS` — method, private, строка 206; нет упоминания в импортирующем тесте
+- `HydraHostTelemetryCollector._checkNetworkChannel` — method, private, строка 282; нет упоминания в импортирующем тесте
+### `lib/services/remote_control_client.dart` (92 деклараций)
+- `HydraFileTransferProgress.HydraFileTransferProgress` — constructor, public, строка 12; нет упоминания в импортирующем тесте
+- `HydraFileTransferProgress.fraction` — getter, public, строка 27; нет упоминания в импортирующем тесте
+- `HydraTransferCancelled.HydraTransferCancelled` — constructor, public, строка 38; нет упоминания в импортирующем тесте
+- `HydraTransferCancelled.toString` — method, public, строка 40; нет упоминания в импортирующем тесте
+- `_HttpStatusException._HttpStatusException` — constructor, private, строка 44; нет упоминания в импортирующем тесте
+- `<top-level>._decodeSocketEnvelope` — function, private, строка 56; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.HydraRemoteClient` — constructor, public, строка 70; упоминается в тесте
+- `HydraRemoteClient.isConnected` — getter, public, строка 94; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.events` — getter, public, строка 96; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.connect` — method, public, строка 98; упоминается в тесте
+- `HydraRemoteClient.FormatException` — method, public, строка 102; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.FormatException` — method, public, строка 105; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.disconnect` — method, public, строка 107; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._failPending` — method, private, строка 127; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._failPending` — method, private, строка 131; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._handleSocketMessage` — method, private, строка 138; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._decodeAndDispatch` — method, private, строка 148; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.request` — method, public, строка 169; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 173; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.send` — method, public, строка 186; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 189; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._apiUri` — method, private, строка 194; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._readJsonResponse` — method, private, строка 200; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._HttpStatusException` — method, private, строка 204; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.HttpException` — method, public, строка 210; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._httpJson` — method, private, строка 215; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._readJsonResponse` — method, private, строка 224; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.setRemoteClipboard` — method, public, строка 227; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.getRemoteClipboard` — method, public, строка 233; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.runMacro` — method, public, строка 239; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.moveMouse` — method, public, строка 241; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.request` — method, public, строка 242; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.clickMouse` — method, public, строка 244; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.scrollMouse` — method, public, строка 250; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.request` — method, public, строка 251; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.sendKey` — method, public, строка 253; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.sendText` — method, public, строка 259; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.applyPhoneResolution` — method, public, строка 265; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.restoreOriginalResolution` — method, public, строка 274; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.runTerminal` — method, public, строка 280; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.listFiles` — method, public, строка 291; упоминается в тесте
+- `HydraRemoteClient._newUploadId` — method, private, строка 298; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._isRetryable` — method, private, строка 304; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 309; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.callback` — method, public, строка 320; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._getUploadStatus` — method, private, строка 330; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._httpJson` — method, private, строка 331; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._deleteFailedUpload` — method, private, строка 341; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.HttpException` — method, public, строка 364; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._sendUploadChunk` — method, private, строка 374; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 405; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._HttpStatusException` — method, private, строка 428; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.HttpException` — method, public, строка 432; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._decodeJsonMap` — method, private, строка 443; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.uploadFile` — method, public, строка 452; упоминается в тесте
+- `HydraRemoteClient._validateName` — method, private, строка 460; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._deleteFailedUpload` — method, private, строка 467; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 470; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 490; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 497; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 532; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.SocketException` — method, public, строка 553; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 556; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._deleteFailedUpload` — method, private, строка 563; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.uploadPath` — method, public, строка 579; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.uploadFile` — method, public, строка 586; упоминается в тесте
+- `HydraRemoteClient.cancelTransfer` — method, public, строка 591; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._httpJson` — method, private, строка 607; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.SocketException` — method, public, строка 621; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.downloadFile` — method, public, строка 631; упоминается в тесте
+- `HydraRemoteClient._validateName` — method, private, строка 639; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 653; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 658; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 668; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 691; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._HttpStatusException` — method, private, строка 695; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._HttpStatusException` — method, private, строка 699; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._HttpStatusException` — method, private, строка 703; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.FormatException` — method, public, строка 709; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.StateError` — method, public, строка 716; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 731; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.HttpException` — method, public, строка 740; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 747; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._emitProgress` — method, private, строка 757; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._validateName` — method, private, строка 770; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.ArgumentError` — method, public, строка 780; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._failPending` — method, private, строка 784; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.disconnect` — method, public, строка 791; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.cancelTransfer` — method, public, строка 794; нет упоминания в импортирующем тесте
+- `HydraRemoteClient._failPending` — method, private, строка 805; нет упоминания в импортирующем тесте
+- `HydraRemoteClient.dispose` — method, public, строка 808; упоминается в тесте
+- `HydraRemoteClient.disconnect` — method, public, строка 811; нет упоминания в импортирующем тесте
+### `lib/services/windows_native_input.dart` (16 деклараций)
+- `HydraWindowsNativeInput.moveMouse` — method, public, строка 22; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._mouseEvent` — method, private, строка 23; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.moveMouseAbsolute` — method, public, строка 26; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.StateError` — method, public, строка 28; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.clickMouse` — method, public, строка 32; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._mouseEvent` — method, private, строка 39; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._mouseEvent` — method, private, строка 40; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.scrollMouse` — method, public, строка 43; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._mouseEvent` — method, private, строка 45; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.key` — method, public, строка 48; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._keybdEvent` — method, private, строка 67; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.keyCombo` — method, public, строка 70; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.key` — method, public, строка 72; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.key` — method, public, строка 75; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput.turnOffMonitor` — method, public, строка 79; нет упоминания в импортирующем тесте
+- `HydraWindowsNativeInput._sendMessage` — method, private, строка 81; нет упоминания в импортирующем тесте
+### `lib/widgets/hydra_brand.dart` (3 деклараций)
+- `HydraBrand.HydraBrand` — constructor, public, строка 4; нет упоминания в импортирующем тесте
+- `HydraBrand.build` — method, public, строка 8; нет упоминания в импортирующем тесте
+- `HydraBrand.Row` — method, public, строка 9; нет упоминания в импортирующем тесте
+### `lib/widgets/keyboard_panel.dart` (14 деклараций)
+- `VirtualKey.VirtualKey` — constructor, public, строка 8; нет упоминания в импортирующем тесте
+- `KeyboardPanel.KeyboardPanel` — constructor, public, строка 27; нет упоминания в импортирующем тесте
+- `KeyboardPanel.createState` — method, public, строка 83; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.initState` — method, public, строка 93; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.dispose` — method, public, строка 103; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState._showNativeKeyboard` — method, private, строка 109; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.unawaited` — method, public, строка 113; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState._sendText` — method, private, строка 116; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.build` — method, public, строка 129; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.Material` — method, public, строка 130; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.unawaited` — method, public, строка 179; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState._keyRow` — method, private, строка 215; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.SizedBox` — method, public, строка 216; нет упоминания в импортирующем тесте
+- `_KeyboardPanelState.Padding` — method, public, строка 223; нет упоминания в импортирующем тесте
+
+### Декларации без текстового упоминания в тестах, импортирующих файл
+
+- `lib/main.dart:7` — `<top-level>.main`
+- `lib/main.dart:11` — `<top-level>.runApp`
+- `lib/main.dart:15` — `BlackHydraApp.BlackHydraApp`
+- `lib/main.dart:19` — `BlackHydraApp.build`
+- `lib/main.dart:30` — `BlackHydraApp.AnimatedBuilder`
+- `lib/main.dart:80` — `BlackHydraApp.HomeScreen`
+- `lib/models/connection_profile.dart:22` — `ConnectionProfile.baseUri`
+- `lib/models/connection_profile.dart:30` — `ConnectionProfile.FormatException`
+- `lib/models/connection_profile.dart:33` — `ConnectionProfile.FormatException`
+- `lib/screens/game_screen.dart:10` — `GameScreen.GameScreen`
+- `lib/screens/game_screen.dart:14` — `GameScreen.createState`
+- `lib/screens/game_screen.dart:30` — `_GameScreenState.initState`
+- `lib/screens/game_screen.dart:37` — `_GameScreenState.dispose`
+- `lib/screens/game_screen.dart:43` — `_GameScreenState._normalizedMoonlightHost`
+- `lib/screens/game_screen.dart:50` — `_GameScreenState._launchMoonlight`
+- `lib/screens/game_screen.dart:53` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:57` — `_GameScreenState.setState`
+- `lib/screens/game_screen.dart:75` — `_GameScreenState._openSunshine`
+- `lib/screens/game_screen.dart:78` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:83` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:88` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:109` — `_GameScreenState._copyHost`
+- `lib/screens/game_screen.dart:111` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:114` — `_GameScreenState._message`
+- `lib/screens/game_screen.dart:119` — `_GameScreenState.build`
+- `lib/screens/game_screen.dart:121` — `_GameScreenState.Scaffold`
+- `lib/screens/game_screen.dart:188` — `_GameScreenState.SizedBox`
+- `lib/screens/home_screen.dart:18` — `HomeScreen.HomeScreen`
+- `lib/screens/home_screen.dart:22` — `HomeScreen.createState`
+- `lib/screens/home_screen.dart:31` — `_HomeScreenState.dispose`
+- `lib/screens/home_screen.dart:37` — `_HomeScreenState.initState`
+- `lib/screens/home_screen.dart:42` — `_HomeScreenState._selectRole`
+- `lib/screens/home_screen.dart:43` — `_HomeScreenState.setState`
+- `lib/screens/home_screen.dart:47` — `_HomeScreenState._addProfile`
+- `lib/screens/home_screen.dart:60` — `_HomeScreenState._editProfile`
+- `lib/screens/home_screen.dart:75` — `_HomeScreenState._deleteProfile`
+- `lib/screens/home_screen.dart:90` — `_HomeScreenState._connect`
+- `lib/screens/home_screen.dart:104` — `_HomeScreenState._checkPort`
+- `lib/screens/home_screen.dart:108` — `_HomeScreenState._message`
+- `lib/screens/home_screen.dart:110` — `_HomeScreenState._message`
+- `lib/screens/home_screen.dart:114` — `_HomeScreenState._message`
+- `lib/screens/home_screen.dart:119` — `_HomeScreenState.build`
+- `lib/screens/home_screen.dart:149` — `_HomeScreenState.Scaffold`
+- `lib/screens/home_screen.dart:186` — `_HomeScreenState.NavigationBar`
+- `lib/screens/home_screen.dart:202` — `_DashboardPage._DashboardPage`
+- `lib/screens/home_screen.dart:221` — `_DashboardPage.build`
+- `lib/screens/home_screen.dart:222` — `_DashboardPage.AnimatedBuilder`
+- `lib/screens/home_screen.dart:226` — `_DashboardPage.ListView`
+- `lib/screens/home_screen.dart:369` — `_ConnectionsPage._ConnectionsPage`
+- `lib/screens/home_screen.dart:388` — `_ConnectionsPage.build`
+- `lib/screens/home_screen.dart:389` — `_ConnectionsPage.AnimatedBuilder`
+- `lib/screens/home_screen.dart:393` — `_ConnectionsPage.ListView`
+- `lib/screens/home_screen.dart:457` — `_ToolsPage._ToolsPage`
+- `lib/screens/home_screen.dart:461` — `_ToolsPage.createState`
+- `lib/screens/home_screen.dart:470` — `_ToolsPageState.initState`
+- `lib/screens/home_screen.dart:476` — `_ToolsPageState.dispose`
+- `lib/screens/home_screen.dart:481` — `_ToolsPageState._savePath`
+- `lib/screens/home_screen.dart:483` — `_ToolsPageState._message`
+- `lib/screens/home_screen.dart:486` — `_ToolsPageState._runStack`
+- `lib/screens/home_screen.dart:488` — `_ToolsPageState._message`
+- `lib/screens/home_screen.dart:491` — `_ToolsPageState._savePath`
+- `lib/screens/home_screen.dart:492` — `_ToolsPageState.setState`
+- `lib/screens/home_screen.dart:495` — `_ToolsPageState.setState`
+- `lib/screens/home_screen.dart:497` — `_ToolsPageState._message`
+- `lib/screens/home_screen.dart:499` — `_ToolsPageState.setState`
+- `lib/screens/home_screen.dart:500` — `_ToolsPageState._message`
+- `lib/screens/home_screen.dart:506` — `_ToolsPageState._message`
+- `lib/screens/home_screen.dart:511` — `_ToolsPageState.build`
+- `lib/screens/home_screen.dart:512` — `_ToolsPageState.AnimatedBuilder`
+- `lib/screens/host_screen.dart:12` — `HostScreen.HostScreen`
+- `lib/screens/host_screen.dart:17` — `HostScreen.createState`
+- `lib/screens/host_screen.dart:21` — `_HostScreenState._server`
+- `lib/screens/host_screen.dart:37` — `_HostScreenState.initState`
+- `lib/screens/host_screen.dart:39` — `_HostScreenState._loadSavedHostPort`
+- `lib/screens/host_screen.dart:41` — `_HostScreenState._refreshAccessibility`
+- `lib/screens/host_screen.dart:42` — `_HostScreenState._refreshIOSStatus`
+- `lib/screens/host_screen.dart:46` — `_HostScreenState.didChangeAppLifecycleState`
+- `lib/screens/host_screen.dart:48` — `_HostScreenState._refreshAccessibility`
+- `lib/screens/host_screen.dart:49` — `_HostScreenState._refreshIOSStatus`
+- `lib/screens/host_screen.dart:53` — `_HostScreenState._refreshAccessibility`
+- `lib/screens/host_screen.dart:59` — `_HostScreenState._refreshIOSStatus`
+- `lib/screens/host_screen.dart:68` — `_HostScreenState._loadIOSStatus`
+- `lib/screens/host_screen.dart:93` — `_HostScreenState.setState`
+- `lib/screens/host_screen.dart:103` — `_HostScreenState._loadSavedHostPort`
+- `lib/screens/host_screen.dart:114` — `_HostScreenState._saveHostPort`
+- `lib/screens/host_screen.dart:122` — `_HostScreenState.dispose`
+- `lib/screens/host_screen.dart:129` — `_HostScreenState._start`
+- `lib/screens/host_screen.dart:131` — `_HostScreenState._refreshIOSStatus`
+- `lib/screens/host_screen.dart:133` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:139` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:142` — `_HostScreenState._saveHostPort`
+- `lib/screens/host_screen.dart:143` — `_HostScreenState.setState`
+- `lib/screens/host_screen.dart:148` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:150` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:152` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:158` — `_HostScreenState._stop`
+- `lib/screens/host_screen.dart:159` — `_HostScreenState.setState`
+- `lib/screens/host_screen.dart:164` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:166` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:172` — `_HostScreenState._copyToken`
+- `lib/screens/host_screen.dart:176` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:179` — `_HostScreenState._copyUrls`
+- `lib/screens/host_screen.dart:183` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:186` — `_HostScreenState._configureRemoteTerminal`
+- `lib/screens/host_screen.dart:190` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:191` — `_HostScreenState.setState`
+- `lib/screens/host_screen.dart:197` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:201` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:205` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:209` — `_HostScreenState._toggleCapture`
+- `lib/screens/host_screen.dart:211` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:214` — `_HostScreenState.setState`
+- `lib/screens/host_screen.dart:219` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:221` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:225` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:228` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:234` — `_HostScreenState._openAccessibility`
+- `lib/screens/host_screen.dart:237` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:239` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:243` — `_HostScreenState._toast`
+- `lib/screens/host_screen.dart:249` — `_HostScreenState.build`
+- `lib/screens/host_screen.dart:250` — `_HostScreenState.AnimatedBuilder`
+- `lib/screens/host_screen.dart:254` — `_HostScreenState.ListView`
+- `lib/screens/host_screen.dart:349` — `_HostScreenState.SizedBox`
+- `lib/screens/host_screen.dart:479` — `_HostScreenState.Center`
+- `lib/screens/host_screen.dart:493` — `_HostScreenState.Row`
+- `lib/screens/host_screen.dart:513` — `_HostScreenState._sectionTitle`
+- `lib/screens/host_screen.dart:520` — `_StatusPill._StatusPill`
+- `lib/screens/host_screen.dart:524` — `_StatusPill.build`
+- `lib/screens/host_screen.dart:526` — `_StatusPill.Container`
+- `lib/screens/mirror_screen.dart:9` — `MirrorScreen.MirrorScreen`
+- `lib/screens/mirror_screen.dart:12` — `MirrorScreen.createState`
+- `lib/screens/mirror_screen.dart:21` — `_MirrorScreenState._command`
+- `lib/screens/mirror_screen.dart:31` — `_MirrorScreenState.dispose`
+- `lib/screens/mirror_screen.dart:36` — `_MirrorScreenState._copyCommand`
+- `lib/screens/mirror_screen.dart:38` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:41` — `_MirrorScreenState._run`
+- `lib/screens/mirror_screen.dart:43` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:46` — `_MirrorScreenState.setState`
+- `lib/screens/mirror_screen.dart:54` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:56` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:58` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:64` — `_MirrorScreenState._message`
+- `lib/screens/mirror_screen.dart:69` — `_MirrorScreenState.build`
+- `lib/screens/mirror_screen.dart:70` — `_MirrorScreenState.Scaffold`
+- `lib/screens/mirror_screen.dart:128` — `_MirrorScreenState.SizedBox`
+- `lib/screens/pin_gate.dart:6` — `PinGateScreen.PinGateScreen`
+- `lib/screens/pin_gate.dart:11` — `PinGateScreen.createState`
+- `lib/screens/pin_gate.dart:20` — `_PinGateScreenState._isSetup`
+- `lib/screens/pin_gate.dart:24` — `_PinGateScreenState.dispose`
+- `lib/screens/pin_gate.dart:30` — `_PinGateScreenState._submit`
+- `lib/screens/pin_gate.dart:32` — `_PinGateScreenState.setState`
+- `lib/screens/pin_gate.dart:39` — `_PinGateScreenState.ArgumentError`
+- `lib/screens/pin_gate.dart:42` — `_PinGateScreenState.ArgumentError`
+- `lib/screens/pin_gate.dart:51` — `_PinGateScreenState.setState`
+- `lib/screens/pin_gate.dart:58` — `_PinGateScreenState.build`
+- `lib/screens/pin_gate.dart:60` — `_PinGateScreenState.Scaffold`
+- `lib/screens/pin_gate.dart:135` — `_PinGateScreenState.SizedBox`
+- `lib/screens/profile_editor.dart:6` — `ProfileEditResult.ProfileEditResult`
+- `lib/screens/profile_editor.dart:17` — `ProfileEditorDialog.ProfileEditorDialog`
+- `lib/screens/profile_editor.dart:21` — `ProfileEditorDialog.createState`
+- `lib/screens/profile_editor.dart:37` — `_ProfileEditorDialogState.initState`
+- `lib/screens/profile_editor.dart:49` — `_ProfileEditorDialogState.dispose`
+- `lib/screens/profile_editor.dart:58` — `_ProfileEditorDialogState._validatePort`
+- `lib/screens/profile_editor.dart:64` — `_ProfileEditorDialogState._save`
+- `lib/screens/profile_editor.dart:93` — `_ProfileEditorDialogState.build`
+- `lib/screens/profile_editor.dart:95` — `_ProfileEditorDialogState.AlertDialog`
+- `lib/screens/remote_tools_screen.dart:17` — `RemoteToolsScreen.RemoteToolsScreen`
+- `lib/screens/remote_tools_screen.dart:20` — `RemoteToolsScreen.createState`
+- `lib/screens/remote_tools_screen.dart:78` — `_RemoteToolsScreenState.initState`
+- `lib/screens/remote_tools_screen.dart:84` — `_RemoteToolsScreenState._loadSavedHostUrl`
+- `lib/screens/remote_tools_screen.dart:92` — `_RemoteToolsScreenState._loadCachedFiles`
+- `lib/screens/remote_tools_screen.dart:94` — `_RemoteToolsScreenState._loadCachedFiles`
+- `lib/screens/remote_tools_screen.dart:100` — `_RemoteToolsScreenState._hostOrigin`
+- `lib/screens/remote_tools_screen.dart:114` — `_RemoteToolsScreenState._filesCacheFile`
+- `lib/screens/remote_tools_screen.dart:116` — `_RemoteToolsScreenState.File`
+- `lib/screens/remote_tools_screen.dart:119` — `_RemoteToolsScreenState._loadCachedFiles`
+- `lib/screens/remote_tools_screen.dart:127` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:138` — `_RemoteToolsScreenState._saveFilesCache`
+- `lib/screens/remote_tools_screen.dart:150` — `_RemoteToolsScreenState._saveHostUrl`
+- `lib/screens/remote_tools_screen.dart:162` — `_RemoteToolsScreenState.dispose`
+- `lib/screens/remote_tools_screen.dart:183` — `_RemoteToolsScreenState.unawaited`
+- `lib/screens/remote_tools_screen.dart:187` — `_RemoteToolsScreenState._connect`
+- `lib/screens/remote_tools_screen.dart:191` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:195` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:201` — `_RemoteToolsScreenState._saveHostUrl`
+- `lib/screens/remote_tools_screen.dart:202` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:219` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:225` — `_RemoteToolsScreenState._refreshFiles`
+- `lib/screens/remote_tools_screen.dart:226` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:230` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:235` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:241` — `_RemoteToolsScreenState._disconnect`
+- `lib/screens/remote_tools_screen.dart:275` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:278` — `_RemoteToolsScreenState._remoteKeyAlias`
+- `lib/screens/remote_tools_screen.dart:297` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:302` — `_RemoteToolsScreenState._flushPendingUi`
+- `lib/screens/remote_tools_screen.dart:306` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:324` — `_RemoteToolsScreenState._onServerEvent`
+- `lib/screens/remote_tools_screen.dart:329` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:347` — `_RemoteToolsScreenState.unawaited`
+- `lib/screens/remote_tools_screen.dart:357` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:370` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:376` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:388` — `_RemoteToolsScreenState._queueUiFlush`
+- `lib/screens/remote_tools_screen.dart:391` — `_RemoteToolsScreenState._runMacro`
+- `lib/screens/remote_tools_screen.dart:394` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:397` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:399` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:405` — `_RemoteToolsScreenState._sendClipboard`
+- `lib/screens/remote_tools_screen.dart:410` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:412` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:416` — `_RemoteToolsScreenState._readClipboard`
+- `lib/screens/remote_tools_screen.dart:423` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:425` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:429` — `_RemoteToolsScreenState._refreshFiles`
+- `lib/screens/remote_tools_screen.dart:445` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:450` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:456` — `_RemoteToolsScreenState._saveFilesCache`
+- `lib/screens/remote_tools_screen.dart:477` — `_RemoteToolsScreenState._updateTransferProgress`
+- `lib/screens/remote_tools_screen.dart:491` — `_RemoteToolsScreenState._updateTransferStatus`
+- `lib/screens/remote_tools_screen.dart:493` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:496` — `_RemoteToolsScreenState._formatTransferBytes`
+- `lib/screens/remote_tools_screen.dart:507` — `_RemoteToolsScreenState._uploadFile`
+- `lib/screens/remote_tools_screen.dart:537` — `_RemoteToolsScreenState.FileSystemException`
+- `lib/screens/remote_tools_screen.dart:541` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:560` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:562` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:566` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:568` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:578` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:588` — `_RemoteToolsScreenState._localDownloadDirectory`
+- `lib/screens/remote_tools_screen.dart:593` — `_RemoteToolsScreenState.Directory`
+- `lib/screens/remote_tools_screen.dart:596` — `_RemoteToolsScreenState._downloadFile`
+- `lib/screens/remote_tools_screen.dart:599` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:615` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:617` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:619` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:622` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:631` — `_RemoteToolsScreenState._cancelActiveTransfer`
+- `lib/screens/remote_tools_screen.dart:638` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:642` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:646` — `_RemoteToolsScreenState._adaptScreenToPhone`
+- `lib/screens/remote_tools_screen.dart:654` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:657` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:659` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:665` — `_RemoteToolsScreenState._restoreScreenResolution`
+- `lib/screens/remote_tools_screen.dart:668` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:671` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:673` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:679` — `_RemoteToolsScreenState._runTerminalCommand`
+- `lib/screens/remote_tools_screen.dart:686` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:695` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:701` — `_RemoteToolsScreenState._sendKeyboardText`
+- `lib/screens/remote_tools_screen.dart:708` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:717` — `_RemoteToolsScreenState.StateError`
+- `lib/screens/remote_tools_screen.dart:738` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:740` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:743` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:747` — `_RemoteToolsScreenState._remoteKeyName`
+- `lib/screens/remote_tools_screen.dart:749` — `_RemoteToolsScreenState._applyVirtualKey`
+- `lib/screens/remote_tools_screen.dart:764` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:772` — `_RemoteToolsScreenState._sendKeyboardText`
+- `lib/screens/remote_tools_screen.dart:795` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:819` — `_RemoteToolsScreenState._toast`
+- `lib/screens/remote_tools_screen.dart:824` — `_RemoteToolsScreenState._onPointerDown`
+- `lib/screens/remote_tools_screen.dart:847` — `_RemoteToolsScreenState._mapSurfaceToDesktop`
+- `lib/screens/remote_tools_screen.dart:869` — `_RemoteToolsScreenState.Offset`
+- `lib/screens/remote_tools_screen.dart:875` — `_RemoteToolsScreenState._queueDirectMove`
+- `lib/screens/remote_tools_screen.dart:884` — `_RemoteToolsScreenState._flushDirectMove`
+- `lib/screens/remote_tools_screen.dart:893` — `_RemoteToolsScreenState._sendTrackpadMessage`
+- `lib/screens/remote_tools_screen.dart:900` — `_RemoteToolsScreenState._queueScroll`
+- `lib/screens/remote_tools_screen.dart:913` — `_RemoteToolsScreenState._onPointerMove`
+- `lib/screens/remote_tools_screen.dart:930` — `_RemoteToolsScreenState._queueTrackpadMove`
+- `lib/screens/remote_tools_screen.dart:932` — `_RemoteToolsScreenState._queueDirectMove`
+- `lib/screens/remote_tools_screen.dart:940` — `_RemoteToolsScreenState._queueScroll`
+- `lib/screens/remote_tools_screen.dart:944` — `_RemoteToolsScreenState._sendTrackpadMessage`
+- `lib/screens/remote_tools_screen.dart:947` — `_RemoteToolsScreenState.unawaited`
+- `lib/screens/remote_tools_screen.dart:952` — `_RemoteToolsScreenState._sendTrackpadClick`
+- `lib/screens/remote_tools_screen.dart:955` — `_RemoteToolsScreenState.unawaited`
+- `lib/screens/remote_tools_screen.dart:960` — `_RemoteToolsScreenState._queueTrackpadMove`
+- `lib/screens/remote_tools_screen.dart:971` — `_RemoteToolsScreenState._sendTrackpadMessage`
+- `lib/screens/remote_tools_screen.dart:975` — `_RemoteToolsScreenState._onPointerUp`
+- `lib/screens/remote_tools_screen.dart:991` — `_RemoteToolsScreenState._sendTrackpadClick`
+- `lib/screens/remote_tools_screen.dart:994` — `_RemoteToolsScreenState._sendDirectClick`
+- `lib/screens/remote_tools_screen.dart:997` — `_RemoteToolsScreenState._flushDirectMove`
+- `lib/screens/remote_tools_screen.dart:1003` — `_RemoteToolsScreenState._sendTrackpadClick`
+- `lib/screens/remote_tools_screen.dart:1006` — `_RemoteToolsScreenState._sendDirectClick`
+- `lib/screens/remote_tools_screen.dart:1009` — `_RemoteToolsScreenState._flushDirectMove`
+- `lib/screens/remote_tools_screen.dart:1017` — `_RemoteToolsScreenState._onPointerCancel`
+- `lib/screens/remote_tools_screen.dart:1035` — `_RemoteToolsScreenState._sendDirectClick`
+- `lib/screens/remote_tools_screen.dart:1042` — `_RemoteToolsScreenState.unawaited`
+- `lib/screens/remote_tools_screen.dart:1057` — `_RemoteToolsScreenState._connectionCard`
+- `lib/screens/remote_tools_screen.dart:1061` — `_RemoteToolsScreenState.Card`
+- `lib/screens/remote_tools_screen.dart:1143` — `_RemoteToolsScreenState._telemetryChip`
+- `lib/screens/remote_tools_screen.dart:1145` — `_RemoteToolsScreenState._buildRemotePanel`
+- `lib/screens/remote_tools_screen.dart:1146` — `_RemoteToolsScreenState.ListView`
+- `lib/screens/remote_tools_screen.dart:1184` — `_RemoteToolsScreenState._macroCard`
+- `lib/screens/remote_tools_screen.dart:1192` — `_RemoteToolsScreenState._buildClipboardPanel`
+- `lib/screens/remote_tools_screen.dart:1203` — `_RemoteToolsScreenState._buildFilesPanel`
+- `lib/screens/remote_tools_screen.dart:1254` — `_RemoteToolsScreenState.Card`
+- `lib/screens/remote_tools_screen.dart:1265` — `_RemoteToolsScreenState._buildTerminalPanel`
+- `lib/screens/remote_tools_screen.dart:1294` — `_RemoteToolsScreenState.Center`
+- `lib/screens/remote_tools_screen.dart:1305` — `_RemoteToolsScreenState._screenSurface`
+- `lib/screens/remote_tools_screen.dart:1310` — `_RemoteToolsScreenState.Center`
+- `lib/screens/remote_tools_screen.dart:1321` — `_RemoteToolsScreenState.LayoutBuilder`
+- `lib/screens/remote_tools_screen.dart:1326` — `_RemoteToolsScreenState.Listener`
+- `lib/screens/remote_tools_screen.dart:1363` — `_RemoteToolsScreenState._openFullscreenViewer`
+- `lib/screens/remote_tools_screen.dart:1385` — `_RemoteToolsScreenState._openKeyboardOverlay`
+- `lib/screens/remote_tools_screen.dart:1401` — `_RemoteToolsScreenState._buildScreenPreview`
+- `lib/screens/remote_tools_screen.dart:1402` — `_RemoteToolsScreenState.Padding`
+- `lib/screens/remote_tools_screen.dart:1420` — `_RemoteToolsScreenState.setState`
+- `lib/screens/remote_tools_screen.dart:1445` — `_RemoteToolsScreenState._buildKeyboardPanel`
+- `lib/screens/remote_tools_screen.dart:1469` — `_RemoteToolsScreenState.build`
+- `lib/screens/remote_tools_screen.dart:1470` — `_RemoteToolsScreenState.DefaultTabController`
+- `lib/screens/remote_tools_screen.dart:1481` — `_RemoteToolsScreenState.Column`
+- `lib/screens/session_screen.dart:16` — `SessionScreen.SessionScreen`
+- `lib/screens/session_screen.dart:21` — `SessionScreen.createState`
+- `lib/screens/session_screen.dart:32` — `_SessionScreenState._hasEmbeddedWebView`
+- `lib/screens/session_screen.dart:36` — `_SessionScreenState.initState`
+- `lib/screens/session_screen.dart:40` — `_SessionScreenState.unawaited`
+- `lib/screens/session_screen.dart:42` — `_SessionScreenState.unawaited`
+- `lib/screens/session_screen.dart:46` — `_SessionScreenState._initializeWebView`
+- `lib/screens/session_screen.dart:62` — `_SessionScreenState.setState`
+- `lib/screens/session_screen.dart:81` — `_SessionScreenState.setState`
+- `lib/screens/session_screen.dart:90` — `_SessionScreenState.dispose`
+- `lib/screens/session_screen.dart:93` — `_SessionScreenState.unawaited`
+- `lib/screens/session_screen.dart:98` — `_SessionScreenState._toggleOrientation`
+- `lib/screens/session_screen.dart:100` — `_SessionScreenState._showMessage`
+- `lib/screens/session_screen.dart:111` — `_SessionScreenState._goBack`
+- `lib/screens/session_screen.dart:120` — `_SessionScreenState._showMessage`
+- `lib/screens/session_screen.dart:124` — `_SessionScreenState._modifierFlags`
+- `lib/screens/session_screen.dart:131` — `_SessionScreenState._dispatchKey`
+- `lib/screens/session_screen.dart:160` — `_SessionScreenState._showMessage`
+- `lib/screens/session_screen.dart:164` — `_SessionScreenState._onVirtualKey`
+- `lib/screens/session_screen.dart:166` — `_SessionScreenState.setState`
+- `lib/screens/session_screen.dart:185` — `_SessionScreenState._dispatchKey`
+- `lib/screens/session_screen.dart:188` — `_SessionScreenState._dispatchKey`
+- `lib/screens/session_screen.dart:189` — `_SessionScreenState._dispatchKey`
+- `lib/screens/session_screen.dart:191` — `_SessionScreenState._dispatchKey`
+- `lib/screens/session_screen.dart:197` — `_SessionScreenState._sendText`
+- `lib/screens/session_screen.dart:231` — `_SessionScreenState._showMessage`
+- `lib/screens/session_screen.dart:236` — `_SessionScreenState.build`
+- `lib/screens/session_screen.dart:238` — `_SessionScreenState.Scaffold`
+- `lib/screens/session_screen.dart:278` — `_SessionScreenState.Scaffold`
+- `lib/screens/session_screen.dart:284` — `_SessionScreenState.Center`
+- `lib/screens/session_screen.dart:332` — `_SessionScreenState.setState`
+- `lib/screens/session_screen.dart:360` — `_SessionScreenState._sessionAction`
+- `lib/screens/session_screen.dart:361` — `_SessionScreenState.Material`
+- `lib/services/app_storage.dart:28` — `AppStorage.dataDirectory`
+- `lib/services/app_storage.dart:29` — `AppStorage.deviceRole`
+- `lib/services/app_storage.dart:30` — `AppStorage.serverBundlePath`
+- `lib/services/app_storage.dart:60` — `AppStorage._profilesFile`
+- `lib/services/app_storage.dart:62` — `AppStorage._vaultFile`
+- `lib/services/app_storage.dart:63` — `AppStorage._settingsFile`
+- `lib/services/app_storage.dart:65` — `AppStorage._resolveDataDirectory`
+- `lib/services/app_storage.dart:93` — `AppStorage._deriveKey`
+- `lib/services/app_storage.dart:102` — `AppStorage._encrypt`
+- `lib/services/app_storage.dart:116` — `AppStorage._decrypt`
+- `lib/services/app_storage.dart:132` — `AppStorage.ArgumentError`
+- `lib/services/app_storage.dart:147` — `AppStorage._saveVault`
+- `lib/services/app_storage.dart:148` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:163` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:173` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:187` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:190` — `AppStorage.deleteProfile`
+- `lib/services/app_storage.dart:200` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:213` — `AppStorage._saveVault`
+- `lib/services/app_storage.dart:222` — `AppStorage._decrypt`
+- `lib/services/app_storage.dart:225` — `AppStorage.updateSettings`
+- `lib/services/app_storage.dart:229` — `AppStorage.notifyListeners`
+- `lib/services/app_storage.dart:232` — `AppStorage._saveVault`
+- `lib/services/connection_service.dart:5` — `PortCheckResult.PortCheckResult`
+- `lib/services/connection_service.dart:19` — `ConnectionService.PortCheckResult`
+- `lib/services/connection_service.dart:22` — `ConnectionService.PortCheckResult`
+- `lib/services/connection_service.dart:28` — `ConnectionService.openInSystemBrowser`
+- `lib/services/connection_service.dart:80` — `ConnectionService.UnsupportedError`
+- `lib/services/connection_service.dart:83` — `ConnectionService.runDockerCompose`
+- `lib/services/connection_service.dart:85` — `ConnectionService.UnsupportedError`
+- `lib/services/connection_service.dart:90` — `ConnectionService.FileSystemException`
+- `lib/services/connection_service.dart:103` — `ConnectionService.StateError`
+- `lib/services/connection_service.dart:112` — `ConnectionService._firstExistingExecutable`
+- `lib/services/connection_service.dart:126` — `ConnectionService.runScrcpy`
+- `lib/services/connection_service.dart:133` — `ConnectionService.UnsupportedError`
+- `lib/services/connection_service.dart:144` — `ConnectionService._firstExistingExecutable`
+- `lib/services/connection_service.dart:158` — `ConnectionService._firstExistingExecutable`
+- `lib/services/connection_service.dart:165` — `ConnectionService.launchMoonlight`
+- `lib/services/connection_service.dart:167` — `ConnectionService.UnsupportedError`
+- `lib/services/host_platform_bridge.dart:7` — `HydraScreenFrame.HydraScreenFrame`
+- `lib/services/host_platform_bridge.dart:14` — `HydraCaptureStatus.HydraCaptureStatus`
+- `lib/services/host_platform_bridge.dart:21` — `HydraPickedFile.HydraPickedFile`
+- `lib/services/host_platform_bridge.dart:36` — `HostPlatformBridge.isSupported`
+- `lib/services/host_platform_bridge.dart:38` — `HostPlatformBridge.isIOS`
+- `lib/services/host_platform_bridge.dart:39` — `HostPlatformBridge.supportsKeepScreenOn`
+- `lib/services/host_platform_bridge.dart:40` — `HostPlatformBridge.supportsStreamingFilePicker`
+- `lib/services/host_platform_bridge.dart:43` — `HostPlatformBridge.checkIOSJailbreak`
+- `lib/services/host_platform_bridge.dart:54` — `HostPlatformBridge.screenFrames`
+- `lib/services/host_platform_bridge.dart:63` — `HostPlatformBridge.HydraScreenFrame`
+- `lib/services/host_platform_bridge.dart:66` — `HostPlatformBridge.HydraScreenFrame`
+- `lib/services/host_platform_bridge.dart:68` — `HostPlatformBridge.FormatException`
+- `lib/services/host_platform_bridge.dart:70` — `HostPlatformBridge.captureStatuses`
+- `lib/services/host_platform_bridge.dart:76` — `HostPlatformBridge.HydraCaptureStatus`
+- `lib/services/host_platform_bridge.dart:83` — `HostPlatformBridge.getAndroidTelemetry`
+- `lib/services/host_platform_bridge.dart:95` — `HostPlatformBridge.setKeepScreenOn`
+- `lib/services/host_platform_bridge.dart:106` — `HostPlatformBridge.isAccessibilityEnabled`
+- `lib/services/host_platform_bridge.dart:117` — `HostPlatformBridge.openAccessibilitySettings`
+- `lib/services/host_platform_bridge.dart:124` — `HostPlatformBridge.requestScreenCapture`
+- `lib/services/host_platform_bridge.dart:129` — `HostPlatformBridge.stopScreenCapture`
+- `lib/services/host_platform_bridge.dart:134` — `HostPlatformBridge.dispatchGesture`
+- `lib/services/host_platform_bridge.dart:154` — `HostPlatformBridge.performGlobalAction`
+- `lib/services/host_platform_bridge.dart:159` — `HostPlatformBridge.setFocusedText`
+- `lib/services/host_platform_bridge.dart:167` — `HostPlatformBridge.pickUploadFile`
+- `lib/services/host_platform_bridge.dart:175` — `HostPlatformBridge.HydraPickedFile`
+- `lib/services/host_platform_bridge.dart:178` — `HostPlatformBridge.clearPickedFileTemp`
+- `lib/services/host_platform_bridge.dart:189` — `HostPlatformBridge.downloadsDirectory`
+- `lib/services/host_server.dart:17` — `_CommandResult._CommandResult`
+- `lib/services/host_server.dart:24` — `_ProcessOutcome._ProcessOutcome`
+- `lib/services/host_server.dart:37` — `<top-level>._runBoundedProcess`
+- `lib/services/host_server.dart:105` — `<top-level>._ProcessOutcome`
+- `lib/services/host_server.dart:161` — `<top-level>._convertKWinRawToJpegInBackground`
+- `lib/services/host_server.dart:193` — `<top-level>._prepareFrameForWire`
+- `lib/services/host_server.dart:238` — `<top-level>.StateError`
+- `lib/services/host_server.dart:260` — `HydraHostLogEntry.HydraHostLogEntry`
+- `lib/services/host_server.dart:265` — `HydraHostLogEntry.timeLabel`
+- `lib/services/host_server.dart:291` — `HydraHostServer.HydraHostTelemetryCollector`
+- `lib/services/host_server.dart:316` — `HydraHostServer.captureEnabled`
+- `lib/services/host_server.dart:317` — `HydraHostServer.remoteTerminalEnabled`
+- `lib/services/host_server.dart:320` — `HydraHostServer.clientCount`
+- `lib/services/host_server.dart:321` — `HydraHostServer.hostName`
+- `lib/services/host_server.dart:322` — `HydraHostServer.dropDirectoryPath`
+- `lib/services/host_server.dart:323` — `HydraHostServer.operatingSystem`
+- `lib/services/host_server.dart:324` — `HydraHostServer.uptime`
+- `lib/services/host_server.dart:325` — `HydraHostServer.logs`
+- `lib/services/host_server.dart:332` — `HydraHostServer.UnsupportedError`
+- `lib/services/host_server.dart:365` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:371` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:374` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:383` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:400` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:438` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:444` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:451` — `HydraHostServer.setScreenCaptureEnabled`
+- `lib/services/host_server.dart:464` — `HydraHostServer._broadcastJson`
+- `lib/services/host_server.dart:465` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:466` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:480` — `HydraHostServer._broadcastJson`
+- `lib/services/host_server.dart:486` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:491` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:504` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:511` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:518` — `HydraHostServer._captureDesktopFrame`
+- `lib/services/host_server.dart:520` — `HydraHostServer._scheduleNextDesktopCapture`
+- `lib/services/host_server.dart:521` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:526` — `HydraHostServer.UnsupportedError`
+- `lib/services/host_server.dart:528` — `HydraHostServer._broadcastJson`
+- `lib/services/host_server.dart:529` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:533` — `HydraHostServer.localAccessUrls`
+- `lib/services/host_server.dart:554` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:562` — `HydraHostServer.localLoopbackUrl`
+- `lib/services/host_server.dart:569` — `HydraHostServer._handleRequestGuarded`
+- `lib/services/host_server.dart:571` — `HydraHostServer._handleRequest`
+- `lib/services/host_server.dart:576` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:595` — `HydraHostServer._handleRequest`
+- `lib/services/host_server.dart:604` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:614` — `HydraHostServer._acceptClient`
+- `lib/services/host_server.dart:616` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:650` — `HydraHostServer._handleListFiles`
+- `lib/services/host_server.dart:654` — `HydraHostServer._handleUploadStatus`
+- `lib/services/host_server.dart:658` — `HydraHostServer._handleUpload`
+- `lib/services/host_server.dart:662` — `HydraHostServer._handleCancelUpload`
+- `lib/services/host_server.dart:666` — `HydraHostServer._handleDownload`
+- `lib/services/host_server.dart:676` — `HydraHostServer._isAuthorized`
+- `lib/services/host_server.dart:689` — `HydraHostServer._constantTimeEquals`
+- `lib/services/host_server.dart:692` — `HydraHostServer._constantTimeEquals`
+- `lib/services/host_server.dart:705` — `HydraHostServer._generateToken`
+- `lib/services/host_server.dart:713` — `HydraHostServer._acceptClient`
+- `lib/services/host_server.dart:719` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:726` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:728` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:729` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:737` — `HydraHostServer._handleClientMessage`
+- `lib/services/host_server.dart:739` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:747` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:748` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:749` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:750` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:756` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:758` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:759` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:760` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:764` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:767` — `HydraHostServer._handleClientMessage`
+- `lib/services/host_server.dart:769` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:784` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:795` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:798` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:802` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:813` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:817` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:821` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:831` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:835` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:839` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:848` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:852` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:862` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:866` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:882` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:889` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:893` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:908` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:911` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:918` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:928` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:930` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:934` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:947` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:954` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:958` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:966` — `HydraHostServer._handleGesture`
+- `lib/services/host_server.dart:969` — `HydraHostServer._handleGlobalAction`
+- `lib/services/host_server.dart:980` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:989` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:996` — `HydraHostServer._runRemoteTerminal`
+- `lib/services/host_server.dart:999` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:1002` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1003` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:1021` — `HydraHostServer.UnsupportedError`
+- `lib/services/host_server.dart:1033` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1034` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:1039` — `HydraHostServer.ArgumentError`
+- `lib/services/host_server.dart:1055` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1059` — `HydraHostServer.notifyListeners`
+- `lib/services/host_server.dart:1062` — `HydraHostServer._verifyTerminalPassword`
+- `lib/services/host_server.dart:1084` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1092` — `HydraHostServer._constantTimeBytesEqual`
+- `lib/services/host_server.dart:1103` — `HydraHostServer._runRemoteTerminal`
+- `lib/services/host_server.dart:1108` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1109` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:1118` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1123` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1124` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1134` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1139` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1143` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1163` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1170` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1177` — `HydraHostServer.emitOutput`
+- `lib/services/host_server.dart:1185` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:1194` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:1248` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1249` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1255` — `HydraHostServer.finish`
+- `lib/services/host_server.dart:1263` — `HydraHostServer.applyPhoneResolution`
+- `lib/services/host_server.dart:1269` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1274` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1280` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1290` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1431` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1446` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1456` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1458` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1462` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1468` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1473` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1477` — `HydraHostServer._normaliseKscreenRotation`
+- `lib/services/host_server.dart:1502` — `HydraHostServer.restoreOriginalResolution`
+- `lib/services/host_server.dart:1507` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1510` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1522` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:1533` — `HydraHostServer._reply`
+- `lib/services/host_server.dart:1534` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:1537` — `HydraHostServer._injectKey`
+- `lib/services/host_server.dart:1539` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1547` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1556` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1558` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1567` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1577` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1582` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1588` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1599` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:1601` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1607` — `HydraHostServer._injectText`
+- `lib/services/host_server.dart:1610` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1621` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1632` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1634` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1642` — `HydraHostServer._runPowerShell`
+- `lib/services/host_server.dart:1651` — `HydraHostServer._runAppleScript`
+- `lib/services/host_server.dart:1656` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1662` — `HydraHostServer._writeClipboard`
+- `lib/services/host_server.dart:1665` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1680` — `HydraHostServer._runPowerShell`
+- `lib/services/host_server.dart:1686` — `HydraHostServer._writeProcessStdin`
+- `lib/services/host_server.dart:1688` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1697` — `HydraHostServer._writeXclipClipboard`
+- `lib/services/host_server.dart:1708` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:1712` — `HydraHostServer.unawaited`
+- `lib/services/host_server.dart:1725` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1732` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1738` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1740` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1744` — `HydraHostServer._readClipboard`
+- `lib/services/host_server.dart:1747` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1757` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1772` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1777` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1782` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1797` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1812` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:1814` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1816` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1822` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1828` — `HydraHostServer._writeProcessStdin`
+- `lib/services/host_server.dart:1845` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1852` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1855` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1862` — `HydraHostServer._restartLinuxSystemdUnit`
+- `lib/services/host_server.dart:1913` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1928` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:1938` — `HydraHostServer.normaliseExecutableName`
+- `lib/services/host_server.dart:1997` — `HydraHostServer._restartLinuxProcessByName`
+- `lib/services/host_server.dart:2026` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2035` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2046` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2068` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2073` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2080` — `HydraHostServer._executeMacro`
+- `lib/services/host_server.dart:2082` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2112` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2123` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2131` — `HydraHostServer._runAppleScript`
+- `lib/services/host_server.dart:2156` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2162` — `HydraHostServer._runPowerShell`
+- `lib/services/host_server.dart:2175` — `HydraHostServer._runFirstAvailable`
+- `lib/services/host_server.dart:2191` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2197` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2201` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2215` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2220` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2229` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2234` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2238` — `HydraHostServer._runProcess`
+- `lib/services/host_server.dart:2242` — `HydraHostServer._runProcess`
+- `lib/services/host_server.dart:2244` — `HydraHostServer._runProcess`
+- `lib/services/host_server.dart:2248` — `HydraHostServer._runAppleScript`
+- `lib/services/host_server.dart:2255` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2258` — `HydraHostServer._runFirstAvailable`
+- `lib/services/host_server.dart:2274` — `HydraHostServer._moveMouseAbsolute`
+- `lib/services/host_server.dart:2284` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2289` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2296` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2302` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2307` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2317` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:2319` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2325` — `HydraHostServer._moveMouse`
+- `lib/services/host_server.dart:2328` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2333` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2339` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2344` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2362` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:2364` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2370` — `HydraHostServer._clickMouse`
+- `lib/services/host_server.dart:2379` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2381` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2386` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2392` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2394` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2405` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2429` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2441` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:2443` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2449` — `HydraHostServer._scrollMouse`
+- `lib/services/host_server.dart:2452` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2464` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2473` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2478` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2491` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:2493` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2499` — `HydraHostServer._sendWindowsCombo`
+- `lib/services/host_server.dart:2502` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2507` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2511` — `HydraHostServer._tryCliclick`
+- `lib/services/host_server.dart:2530` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2539` — `HydraHostServer._runAppleScript`
+- `lib/services/host_server.dart:2554` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2561` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2566` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2570` — `HydraHostServer._runJxa`
+- `lib/services/host_server.dart:2587` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2594` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2599` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2603` — `HydraHostServer._appleScriptTextExpression`
+- `lib/services/host_server.dart:2633` — `HydraHostServer._macVirtualKey`
+- `lib/services/host_server.dart:2759` — `HydraHostServer._runPowerShell`
+- `lib/services/host_server.dart:2785` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2787` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2791` — `HydraHostServer._utf16Le`
+- `lib/services/host_server.dart:2795` — `HydraHostServer._runProcess`
+- `lib/services/host_server.dart:2800` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2805` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2809` — `HydraHostServer._fromProcess`
+- `lib/services/host_server.dart:2817` — `HydraHostServer._CommandResult`
+- `lib/services/host_server.dart:2826` — `HydraHostServer._linuxKeyCode`
+- `lib/services/host_server.dart:2944` — `HydraHostServer._windowsVirtualKey`
+- `lib/services/host_server.dart:3034` — `HydraHostServer._resolveDropDirectory`
+- `lib/services/host_server.dart:3050` — `HydraHostServer._safeFileName`
+- `lib/services/host_server.dart:3078` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3085` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3099` — `HydraHostServer._partialUploadFile`
+- `lib/services/host_server.dart:3102` — `HydraHostServer._uploadMetadataFile`
+- `lib/services/host_server.dart:3106` — `HydraHostServer._completedUploadMetadataFile`
+- `lib/services/host_server.dart:3110` — `HydraHostServer._readUploadMetadata`
+- `lib/services/host_server.dart:3126` — `HydraHostServer._writeUploadMetadata`
+- `lib/services/host_server.dart:3136` — `HydraHostServer._requiredUploadId`
+- `lib/services/host_server.dart:3141` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3146` — `HydraHostServer._parseNonNegativeInt`
+- `lib/services/host_server.dart:3149` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3154` — `HydraHostServer._handleListFiles`
+- `lib/services/host_server.dart:3184` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3191` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3205` — `HydraHostServer._handleUploadStatus`
+- `lib/services/host_server.dart:3232` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3247` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3254` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3270` — `HydraHostServer._writeUploadMetadata`
+- `lib/services/host_server.dart:3272` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3284` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3296` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3307` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3314` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3322` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3328` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3343` — `HydraHostServer._handleUpload`
+- `lib/services/host_server.dart:3366` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3372` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3396` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3415` — `HydraHostServer._writeUploadMetadata`
+- `lib/services/host_server.dart:3417` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3430` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3443` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3451` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3460` — `HydraHostServer._writeUploadMetadata`
+- `lib/services/host_server.dart:3467` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3479` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3488` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3507` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3539` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3551` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3562` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3571` — `HydraHostServer._writeUploadMetadata`
+- `lib/services/host_server.dart:3577` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3578` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3586` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3603` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3621` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3627` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3646` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3652` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3672` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3687` — `HydraHostServer._handleCancelUpload`
+- `lib/services/host_server.dart:3697` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3708` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3723` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3729` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3735` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3747` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3752` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3757` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3763` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3775` — `HydraHostServer._handleDownload`
+- `lib/services/host_server.dart:3784` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3846` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3852` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3863` — `HydraHostServer._jsonResponse`
+- `lib/services/host_server.dart:3875` — `HydraHostServer._handleGesture`
+- `lib/services/host_server.dart:3880` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3884` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:3896` — `HydraHostServer._normalisedCoordinate`
+- `lib/services/host_server.dart:3899` — `HydraHostServer._normalisedCoordinate`
+- `lib/services/host_server.dart:3902` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3904` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3916` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3920` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:3923` — `HydraHostServer._normalisedCoordinate`
+- `lib/services/host_server.dart:3925` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3928` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3934` — `HydraHostServer._handleGlobalAction`
+- `lib/services/host_server.dart:3941` — `HydraHostServer.FormatException`
+- `lib/services/host_server.dart:3945` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3949` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:3952` — `HydraHostServer._telemetry`
+- `lib/services/host_server.dart:3964` — `HydraHostServer._sendTelemetryToSocket`
+- `lib/services/host_server.dart:3965` — `HydraHostServer._refreshTelemetryMetrics`
+- `lib/services/host_server.dart:3967` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:3970` — `HydraHostServer._refreshTelemetryMetrics`
+- `lib/services/host_server.dart:3978` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:3989` — `HydraHostServer._broadcastTelemetry`
+- `lib/services/host_server.dart:3994` — `HydraHostServer._refreshTelemetryMetrics`
+- `lib/services/host_server.dart:3996` — `HydraHostServer._broadcastJson`
+- `lib/services/host_server.dart:4003` — `HydraHostServer._broadcastJson`
+- `lib/services/host_server.dart:4014` — `HydraHostServer._broadcastEncoded`
+- `lib/services/host_server.dart:4024` — `HydraHostServer._sendTo`
+- `lib/services/host_server.dart:4032` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4041` — `HydraHostServer._broadcastEncoded`
+- `lib/services/host_server.dart:4043` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:4047` — `HydraHostServer._scheduleNextDesktopCapture`
+- `lib/services/host_server.dart:4053` — `HydraHostServer._captureDesktopFrame`
+- `lib/services/host_server.dart:4054` — `HydraHostServer._scheduleNextDesktopCapture`
+- `lib/services/host_server.dart:4058` — `HydraHostServer._captureDesktopFrame`
+- `lib/services/host_server.dart:4094` — `HydraHostServer.ProcessException`
+- `lib/services/host_server.dart:4100` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4105` — `HydraHostServer._captureLinuxDesktopFrame`
+- `lib/services/host_server.dart:4121` — `HydraHostServer.ProcessException`
+- `lib/services/host_server.dart:4129` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4138` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:4143` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:4150` — `HydraHostServer._captureLinuxDesktopFrame`
+- `lib/services/host_server.dart:4168` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4182` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4207` — `HydraHostServer.ProcessException`
+- `lib/services/host_server.dart:4215` — `HydraHostServer._broadcastFrame`
+- `lib/services/host_server.dart:4221` — `HydraHostServer._captureKWinScreenShot2`
+- `lib/services/host_server.dart:4245` — `HydraHostServer.readNumber`
+- `lib/services/host_server.dart:4297` — `HydraHostServer._addLog`
+- `lib/services/host_server.dart:4464` — `HydraHostServer.unawaited`
+- `lib/services/host_telemetry.dart:13` — `HydraHostTelemetryCollector.collect`
+- `lib/services/host_telemetry.dart:62` — `HydraHostTelemetryCollector._collectLinux`
+- `lib/services/host_telemetry.dart:105` — `HydraHostTelemetryCollector._readLinuxTemperatures`
+- `lib/services/host_telemetry.dart:108` — `HydraHostTelemetryCollector.readTemperatureFile`
+- `lib/services/host_telemetry.dart:120` — `HydraHostTelemetryCollector.isCpuSensor`
+- `lib/services/host_telemetry.dart:143` — `HydraHostTelemetryCollector.readTemperatureFile`
+- `lib/services/host_telemetry.dart:174` — `HydraHostTelemetryCollector._collectWindows`
+- `lib/services/host_telemetry.dart:206` — `HydraHostTelemetryCollector._collectMacOS`
+- `lib/services/host_telemetry.dart:282` — `HydraHostTelemetryCollector._checkNetworkChannel`
+- `lib/services/remote_control_client.dart:12` — `HydraFileTransferProgress.HydraFileTransferProgress`
+- `lib/services/remote_control_client.dart:27` — `HydraFileTransferProgress.fraction`
+- `lib/services/remote_control_client.dart:38` — `HydraTransferCancelled.HydraTransferCancelled`
+- `lib/services/remote_control_client.dart:40` — `HydraTransferCancelled.toString`
+- `lib/services/remote_control_client.dart:44` — `_HttpStatusException._HttpStatusException`
+- `lib/services/remote_control_client.dart:56` — `<top-level>._decodeSocketEnvelope`
+- `lib/services/remote_control_client.dart:94` — `HydraRemoteClient.isConnected`
+- `lib/services/remote_control_client.dart:96` — `HydraRemoteClient.events`
+- `lib/services/remote_control_client.dart:102` — `HydraRemoteClient.FormatException`
+- `lib/services/remote_control_client.dart:105` — `HydraRemoteClient.FormatException`
+- `lib/services/remote_control_client.dart:107` — `HydraRemoteClient.disconnect`
+- `lib/services/remote_control_client.dart:127` — `HydraRemoteClient._failPending`
+- `lib/services/remote_control_client.dart:131` — `HydraRemoteClient._failPending`
+- `lib/services/remote_control_client.dart:138` — `HydraRemoteClient._handleSocketMessage`
+- `lib/services/remote_control_client.dart:148` — `HydraRemoteClient._decodeAndDispatch`
+- `lib/services/remote_control_client.dart:169` — `HydraRemoteClient.request`
+- `lib/services/remote_control_client.dart:173` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:186` — `HydraRemoteClient.send`
+- `lib/services/remote_control_client.dart:189` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:194` — `HydraRemoteClient._apiUri`
+- `lib/services/remote_control_client.dart:200` — `HydraRemoteClient._readJsonResponse`
+- `lib/services/remote_control_client.dart:204` — `HydraRemoteClient._HttpStatusException`
+- `lib/services/remote_control_client.dart:210` — `HydraRemoteClient.HttpException`
+- `lib/services/remote_control_client.dart:215` — `HydraRemoteClient._httpJson`
+- `lib/services/remote_control_client.dart:224` — `HydraRemoteClient._readJsonResponse`
+- `lib/services/remote_control_client.dart:227` — `HydraRemoteClient.setRemoteClipboard`
+- `lib/services/remote_control_client.dart:233` — `HydraRemoteClient.getRemoteClipboard`
+- `lib/services/remote_control_client.dart:239` — `HydraRemoteClient.runMacro`
+- `lib/services/remote_control_client.dart:241` — `HydraRemoteClient.moveMouse`
+- `lib/services/remote_control_client.dart:242` — `HydraRemoteClient.request`
+- `lib/services/remote_control_client.dart:244` — `HydraRemoteClient.clickMouse`
+- `lib/services/remote_control_client.dart:250` — `HydraRemoteClient.scrollMouse`
+- `lib/services/remote_control_client.dart:251` — `HydraRemoteClient.request`
+- `lib/services/remote_control_client.dart:253` — `HydraRemoteClient.sendKey`
+- `lib/services/remote_control_client.dart:259` — `HydraRemoteClient.sendText`
+- `lib/services/remote_control_client.dart:265` — `HydraRemoteClient.applyPhoneResolution`
+- `lib/services/remote_control_client.dart:274` — `HydraRemoteClient.restoreOriginalResolution`
+- `lib/services/remote_control_client.dart:280` — `HydraRemoteClient.runTerminal`
+- `lib/services/remote_control_client.dart:298` — `HydraRemoteClient._newUploadId`
+- `lib/services/remote_control_client.dart:304` — `HydraRemoteClient._isRetryable`
+- `lib/services/remote_control_client.dart:309` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:320` — `HydraRemoteClient.callback`
+- `lib/services/remote_control_client.dart:330` — `HydraRemoteClient._getUploadStatus`
+- `lib/services/remote_control_client.dart:331` — `HydraRemoteClient._httpJson`
+- `lib/services/remote_control_client.dart:341` — `HydraRemoteClient._deleteFailedUpload`
+- `lib/services/remote_control_client.dart:364` — `HydraRemoteClient.HttpException`
+- `lib/services/remote_control_client.dart:374` — `HydraRemoteClient._sendUploadChunk`
+- `lib/services/remote_control_client.dart:405` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:428` — `HydraRemoteClient._HttpStatusException`
+- `lib/services/remote_control_client.dart:432` — `HydraRemoteClient.HttpException`
+- `lib/services/remote_control_client.dart:443` — `HydraRemoteClient._decodeJsonMap`
+- `lib/services/remote_control_client.dart:460` — `HydraRemoteClient._validateName`
+- `lib/services/remote_control_client.dart:467` — `HydraRemoteClient._deleteFailedUpload`
+- `lib/services/remote_control_client.dart:470` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:490` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:497` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:532` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:553` — `HydraRemoteClient.SocketException`
+- `lib/services/remote_control_client.dart:556` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:563` — `HydraRemoteClient._deleteFailedUpload`
+- `lib/services/remote_control_client.dart:579` — `HydraRemoteClient.uploadPath`
+- `lib/services/remote_control_client.dart:591` — `HydraRemoteClient.cancelTransfer`
+- `lib/services/remote_control_client.dart:607` — `HydraRemoteClient._httpJson`
+- `lib/services/remote_control_client.dart:621` — `HydraRemoteClient.SocketException`
+- `lib/services/remote_control_client.dart:639` — `HydraRemoteClient._validateName`
+- `lib/services/remote_control_client.dart:653` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:658` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:668` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:691` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:695` — `HydraRemoteClient._HttpStatusException`
+- `lib/services/remote_control_client.dart:699` — `HydraRemoteClient._HttpStatusException`
+- `lib/services/remote_control_client.dart:703` — `HydraRemoteClient._HttpStatusException`
+- `lib/services/remote_control_client.dart:709` — `HydraRemoteClient.FormatException`
+- `lib/services/remote_control_client.dart:716` — `HydraRemoteClient.StateError`
+- `lib/services/remote_control_client.dart:731` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:740` — `HydraRemoteClient.HttpException`
+- `lib/services/remote_control_client.dart:747` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:757` — `HydraRemoteClient._emitProgress`
+- `lib/services/remote_control_client.dart:770` — `HydraRemoteClient._validateName`
+- `lib/services/remote_control_client.dart:780` — `HydraRemoteClient.ArgumentError`
+- `lib/services/remote_control_client.dart:784` — `HydraRemoteClient._failPending`
+- `lib/services/remote_control_client.dart:791` — `HydraRemoteClient.disconnect`
+- `lib/services/remote_control_client.dart:794` — `HydraRemoteClient.cancelTransfer`
+- `lib/services/remote_control_client.dart:805` — `HydraRemoteClient._failPending`
+- `lib/services/remote_control_client.dart:811` — `HydraRemoteClient.disconnect`
+- `lib/services/windows_native_input.dart:22` — `HydraWindowsNativeInput.moveMouse`
+- `lib/services/windows_native_input.dart:23` — `HydraWindowsNativeInput._mouseEvent`
+- `lib/services/windows_native_input.dart:26` — `HydraWindowsNativeInput.moveMouseAbsolute`
+- `lib/services/windows_native_input.dart:28` — `HydraWindowsNativeInput.StateError`
+- `lib/services/windows_native_input.dart:32` — `HydraWindowsNativeInput.clickMouse`
+- `lib/services/windows_native_input.dart:39` — `HydraWindowsNativeInput._mouseEvent`
+- `lib/services/windows_native_input.dart:40` — `HydraWindowsNativeInput._mouseEvent`
+- `lib/services/windows_native_input.dart:43` — `HydraWindowsNativeInput.scrollMouse`
+- `lib/services/windows_native_input.dart:45` — `HydraWindowsNativeInput._mouseEvent`
+- `lib/services/windows_native_input.dart:48` — `HydraWindowsNativeInput.key`
+- `lib/services/windows_native_input.dart:67` — `HydraWindowsNativeInput._keybdEvent`
+- `lib/services/windows_native_input.dart:70` — `HydraWindowsNativeInput.keyCombo`
+- `lib/services/windows_native_input.dart:72` — `HydraWindowsNativeInput.key`
+- `lib/services/windows_native_input.dart:75` — `HydraWindowsNativeInput.key`
+- `lib/services/windows_native_input.dart:79` — `HydraWindowsNativeInput.turnOffMonitor`
+- `lib/services/windows_native_input.dart:81` — `HydraWindowsNativeInput._sendMessage`
+- `lib/widgets/hydra_brand.dart:4` — `HydraBrand.HydraBrand`
+- `lib/widgets/hydra_brand.dart:8` — `HydraBrand.build`
+- `lib/widgets/hydra_brand.dart:9` — `HydraBrand.Row`
+- `lib/widgets/keyboard_panel.dart:8` — `VirtualKey.VirtualKey`
+- `lib/widgets/keyboard_panel.dart:27` — `KeyboardPanel.KeyboardPanel`
+- `lib/widgets/keyboard_panel.dart:83` — `KeyboardPanel.createState`
+- `lib/widgets/keyboard_panel.dart:93` — `_KeyboardPanelState.initState`
+- `lib/widgets/keyboard_panel.dart:103` — `_KeyboardPanelState.dispose`
+- `lib/widgets/keyboard_panel.dart:109` — `_KeyboardPanelState._showNativeKeyboard`
+- `lib/widgets/keyboard_panel.dart:113` — `_KeyboardPanelState.unawaited`
+- `lib/widgets/keyboard_panel.dart:116` — `_KeyboardPanelState._sendText`
+- `lib/widgets/keyboard_panel.dart:129` — `_KeyboardPanelState.build`
+- `lib/widgets/keyboard_panel.dart:130` — `_KeyboardPanelState.Material`
+- `lib/widgets/keyboard_panel.dart:179` — `_KeyboardPanelState.unawaited`
+- `lib/widgets/keyboard_panel.dart:215` — `_KeyboardPanelState._keyRow`
+- `lib/widgets/keyboard_panel.dart:216` — `_KeyboardPanelState.SizedBox`
+- `lib/widgets/keyboard_panel.dart:223` — `_KeyboardPanelState.Padding`
+
+## HTTP-маршруты: найденные условия
+
+Методы и пути выводятся раздельно: их наличие не гарантирует, что каждая комбинация существует.
+
+- `method: GET` — `lib/services/host_server.dart:611`
+- `path: /ws` — `lib/services/host_server.dart:611`
+- `method: GET` — `lib/services/host_server.dart:625`
+- `path: /` — `lib/services/host_server.dart:626`
+- `path: /index.html` — `lib/services/host_server.dart:626`
+- `method: GET` — `lib/services/host_server.dart:639`
+- `path: /api/telemetry` — `lib/services/host_server.dart:639`
+- `method: GET` — `lib/services/host_server.dart:649`
+- `path: /api/files` — `lib/services/host_server.dart:649`
+- `method: GET` — `lib/services/host_server.dart:653`
+- `path: /api/upload/status` — `lib/services/host_server.dart:653`
+- `method: POST` — `lib/services/host_server.dart:657`
+- `path: /api/upload` — `lib/services/host_server.dart:657`
+- `method: DELETE` — `lib/services/host_server.dart:661`
+- `path: /api/upload` — `lib/services/host_server.dart:661`
+- `method: GET` — `lib/services/host_server.dart:665`
+- `path: /api/download` — `lib/services/host_server.dart:665`
+
+## Platform channels / native bridges
+
+- `native when branch: back` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/HydraAccessibilityService.kt:66`
+- `native when branch: home` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/HydraAccessibilityService.kt:67`
+- `native when branch: recents` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/HydraAccessibilityService.kt:68`
+- `native when branch: appDataDirectory` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:69`
+- `native when branch: downloadsDirectory` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:70`
+- `native when branch: pickUploadFile` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:71`
+- `native when branch: clearPickedFileTemp` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:72`
+- `native when branch: launchMoonlight` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:76`
+- `native when branch: openUrl` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:77`
+- `native when branch: downloadsDirectory` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:102`
+- `native when branch: pickUploadFile` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:106`
+- `native when branch: clearPickedFileTemp` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:107`
+- `native when branch: isAccessibilityEnabled` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:116`
+- `native when branch: openAccessibilitySettings` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:117`
+- `native when branch: requestScreenCapture` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:125`
+- `native when branch: stopScreenCapture` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:126`
+- `native when branch: dispatchGesture` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:130`
+- `native when branch: performGlobalAction` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:144`
+- `native when branch: setFocusedText` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:148`
+- `native when branch: getDeviceTelemetry` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:152`
+- `native when branch: setKeepScreenOn` — `android/app/src/main/kotlin/com/blackhydra/black_hydra/MainActivity.kt:159`
+- `MethodChannel: black_hydra/platform` — `lib/screens/game_screen.dart:60`
+- `invokeMethod: launchMoonlight` — `lib/screens/game_screen.dart:61`
+- `MethodChannel: black_hydra/platform` — `lib/screens/game_screen.dart:95`
+- `invokeMethod: openUrl` — `lib/screens/game_screen.dart:95`
+- `MethodChannel: black_hydra/platform` — `lib/services/app_storage.dart:14`
+- `invokeMethod: appDataDirectory` — `lib/services/app_storage.dart:68`
+- `MethodChannel: black_hydra/host` — `lib/services/host_platform_bridge.dart:33`
+- `EventChannel: black_hydra/screen_frames` — `lib/services/host_platform_bridge.dart:34`
+- `EventChannel: black_hydra/screen_capture_status` — `lib/services/host_platform_bridge.dart:35`
+- `invokeMethod: checkJailbreak` — `lib/services/host_platform_bridge.dart:46`
+- `receiveBroadcastStream: (stream)` — `lib/services/host_platform_bridge.dart:56`
+- `receiveBroadcastStream: (stream)` — `lib/services/host_platform_bridge.dart:72`
+- `invokeMethod: getDeviceTelemetry` — `lib/services/host_platform_bridge.dart:86`
+- `invokeMethod: setKeepScreenOn` — `lib/services/host_platform_bridge.dart:98`
+- `invokeMethod: isAccessibilityEnabled` — `lib/services/host_platform_bridge.dart:109`
+- `invokeMethod: openAccessibilitySettings` — `lib/services/host_platform_bridge.dart:119`
+- `invokeMethod: requestScreenCapture` — `lib/services/host_platform_bridge.dart:126`
+- `invokeMethod: stopScreenCapture` — `lib/services/host_platform_bridge.dart:131`
+- `invokeMethod: dispatchGesture` — `lib/services/host_platform_bridge.dart:143`
+- `invokeMethod: performGlobalAction` — `lib/services/host_platform_bridge.dart:156`
+- `invokeMethod: setFocusedText` — `lib/services/host_platform_bridge.dart:161`
+- `invokeMethod: pickUploadFile` — `lib/services/host_platform_bridge.dart:169`
+- `invokeMethod: clearPickedFileTemp` — `lib/services/host_platform_bridge.dart:181`
+- `invokeMethod: downloadsDirectory` — `lib/services/host_platform_bridge.dart:191`
+- `invokeMethod: TextInput.show` — `lib/widgets/keyboard_panel.dart:113`
+
+## Существующие тесты
+
+- `test` **saves and restores a connection profile** — `test/app_storage_test.dart:26`
+- `test` **encrypts profile token and requires the master password** — `test/app_storage_test.dart:42`
+- `test` **rejects a master password shorter than six characters** — `test/app_storage_test.dart:59`
+- `test` **builds HTTPS Guacamole URL with custom port and path** — `test/connection_profile_test.dart:6`
+- `test` **forwards an explicitly supplied portal token as query value** — `test/connection_profile_test.dart:23`
+- `test` **rejects user information embedded into a server URL** — `test/connection_profile_test.dart:36`
+- `test` **serializes and restores profile fields** — `test/connection_profile_test.dart:47`
+- `test` **reports an open TCP port and elapsed time** — `test/connection_service_test.dart:10`
+- `test` **port zero binds an automatically assigned loopback port** — `test/host_server_file_transfer_test.dart:78`
+- `test` **requires a valid token for status, upload, download and list** — `test/host_server_file_transfer_test.dart:83`
+- `test` **uploads in chunks, reports exact durable offset, and atomically completes** — `test/host_server_file_transfer_test.dart:118`
+- `test` **has no 50 MiB total-file ceiling** — `test/host_server_file_transfer_test.dart:184`
+- `test` **keeps the exact partial file when the client socket drops mid-chunk** — `test/host_server_file_transfer_test.dart:201`
+- `test` **download supports Range and returns 206 with Content-Range** — `test/host_server_file_transfer_test.dart:244`
+- `test` **explicit DELETE removes only the partial upload** — `test/host_server_file_transfer_test.dart:273`
+- `test` **rejects path traversal, mismatched offsets and upload identities** — `test/host_server_file_transfer_test.dart:304`
+- `test` **file listing hides partial and metadata files** — `test/host_server_file_transfer_test.dart:341`
+- `test` **rejects HTTP requests without a token and serves the panel with a token** — `test/host_server_test.dart:28`
+- `test` **rejects WebSocket handshake without a token and accepts a valid token** — `test/host_server_test.dart:55`
+- `test` **remote terminal is disabled by default and rejects a command** — `test/host_server_test.dart:90`
+- `test` **remote terminal streams output after explicit opt-in and password** — `test/host_server_test.dart:122`
+- `test` **streams an upload from disk and downloads it with a resumable destination** — `test/remote_control_client_file_transfer_test.dart:48`
+- `test` **resumes a local partial download with Range and finalizes an unknown-size complete part** — `test/remote_control_client_file_transfer_test.dart:76`
+- `test` **rejects invalid names before opening a local destination** — `test/remote_control_client_file_transfer_test.dart:109`
+
+## Исходники без прямого импорта из test/
+
+- `lib/main.dart`
+- `lib/screens/game_screen.dart`
+- `lib/screens/home_screen.dart`
+- `lib/screens/host_screen.dart`
+- `lib/screens/mirror_screen.dart`
+- `lib/screens/pin_gate.dart`
+- `lib/screens/profile_editor.dart`
+- `lib/screens/remote_tools_screen.dart`
+- `lib/screens/session_screen.dart`
+- `lib/services/host_platform_bridge.dart`
+- `lib/services/host_telemetry.dart`
+- `lib/services/windows_native_input.dart`
+- `lib/widgets/hydra_brand.dart`
+- `lib/widgets/keyboard_panel.dart`
+
+## Coverage по строкам (LCOV)
+
+| Файл | Строки с данными | Покрыто | Покрытие |
+|---|---:|---:|---:|
+| `lib/models/connection_profile.dart` | 45 | 43 | 95.56% |
+| `lib/services/app_storage.dart` | 132 | 92 | 69.7% |
+| `lib/services/connection_service.dart` | 89 | 7 | 7.87% |
+| `lib/services/host_platform_bridge.dart` | 82 | 10 | 12.2% |
+| `lib/services/host_server.dart` | 1826 | 565 | 30.94% |
+| `lib/services/host_telemetry.dart` | 141 | 71 | 50.35% |
+| `lib/services/remote_control_client.dart` | 413 | 214 | 51.82% |
+| `lib/services/windows_native_input.dart` | 35 | 0 | 0.0% |
+
+## Ручная проверка на реальных устройствах
+
+Автотесты на ПК не могут подтвердить разрешения ОС, нативный ввод, захват экрана, WKWebView, Accessibility, MediaProjection или внешние приложения. Эти проверки нужно выполнять отдельно:
+
+- Первый запуск, создание PIN/мастер-пароля, неверный пароль, блокировка и разблокировка.
+- Создание/изменение/удаление профилей; сохранение токена и восстановление после перезапуска.
+- Клиент: тест TCP, открытие Guacamole/WebView, HTTPS, неверный токен, таймаут и потеря сети.
+- Хост: старт/стоп, loopback/LAN binding, запрос без токена, несколько клиентов, отключение клиента.
+- WebSocket: авторизация, телеметрия, сообщения, переподключение и закрытие.
+- Передача файлов: пустой файл, маленький файл, большой файл, одинаковые имена, Range/resume, разрыв, отмена, неверный offset, path traversal.
+- Терминал: по умолчанию выключен, неверный мастер-пароль, разрешённая команда, запрещённая команда, завершение процесса.
+- Захват/управление: запрос разрешений, кадры, клавиатура/мышь/жесты, буфер обмена, восстановление разрешения/ориентации.
+- Внешние интеграции: Moonlight/Sunshine, scrcpy/ADB — проверить установленность и реальные сопряжения.
+- Linux: отдельно KDE Wayland, X11, инструменты grim/ydotool/wtype/clipboard и права к /dev/uinput.
+- Android: отдельная установка APK, Accessibility, MediaProjection, foreground service, wakelock, поворот экрана.
+- Windows/macOS/iOS: сборка на соответствующей ОС, системные разрешения и реальные сценарии.
+
+## Ограничения автоматического анализа
+
+- Извлечение Dart-деклараций и маршрутов эвристическое; сложный синтаксис может требовать ручной проверки.
+- Факт импорта файла тестом не означает проверку всех его функций.
+- Строковое покрытие не проверяет корректность результата и не выявляет все логические дефекты.
+- Сгенерированные `.dart.txt` — заготовки, а не работающие assertions.
+- Этот инструмент не меняет `lib/`, `android/`, `ios/`, `macos/`, `linux/`, `windows/` или существующие тесты; он не запускает сборки.
+
+## Артефакты аудита
+
+- `inventory.json` — полная машиночитаемая инвентаризация.
+- `test_scaffolds/` — заготовки тестов для найденных Dart-деклараций.
+- `logs/` — stdout/stderr команд Flutter.

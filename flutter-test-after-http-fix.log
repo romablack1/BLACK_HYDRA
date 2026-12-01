@@ -1,0 +1,970 @@
+00:00 +0: loading /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart
+00:00 +0: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer port zero binds an automatically assigned loopback port
+00:00 +0 -1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer port zero binds an automatically assigned loopback port [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +0 -1: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer requires a valid token for status, upload, download and list
+00:00 +0 -2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/connection_service_test.dart: reports an open TCP port and elapsed time
+00:00 +0 -2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer requires a valid token for status, upload, download and list [E]
+  HttpException: Connection reset by peer, uri = http://127.0.0.1:35649/api/upload?name=a.bin&uploadId=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&offset=0&total=1
+  dart:_http                                      _HttpClient.getUrl
+  test/host_server_file_transfer_test.dart 72:40  main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +1 -2: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes
+00:00 +1 -3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes [E]
+  HttpException: Connection reset by peer, uri = http://127.0.0.1:41951/api/upload?name=large+sample.bin&uploadId=abcdefghijklmnopqrstuvwxyz123456&offset=3&total=6
+  dart:_http                                       _HttpClient.getUrl
+  test/host_server_file_transfer_test.dart 105:40  main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                       Zone.registerUnaryCallback
+  test/host_server_file_transfer_test.dart 98:21   main.<fn>.<fn>
+  
+00:00 +1 -3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: saves and restores a connection profile
+00:00 +1 -3: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +1 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: saves and restores a connection profile
+00:00 +1 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +2 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: saves and restores a connection profile
+00:00 +3 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk
+00:00 +4 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk
+00:00 +5 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk
+00:00 +6 -4: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk
+00:00 +6 -5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -5: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +6 -6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -6: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +6 -7: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -8: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -8: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload [E]
+  HttpException: Connection reset by peer, uri = http://127.0.0.1:38021/api/upload?name=cancel-me.bin&uploadId=cancel-upload-id-123456789012345
+  dart:_http                                       _HttpClient.postUrl
+  test/host_server_file_transfer_test.dart 52:34   main.<fn>.uploadChunk
+  test/host_server_file_transfer_test.dart 198:27  main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +6 -9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer rejects path traversal, mismatched offsets and upload identities [E]
+  HttpException: Connection reset by peer, uri = http://127.0.0.1:43665/api/upload?name=offset.bin&uploadId=offset-upload-id-123456789012345&offset=0&total=4
+  dart:_http                                       _HttpClient.postUrl
+  test/host_server_file_transfer_test.dart 52:34   main.<fn>.uploadChunk
+  test/host_server_file_transfer_test.dart 211:31  main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +6 -9: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+00:00 +6 -10: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -10: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_file_transfer_test.dart 24:18                main.<fn>.<fn>
+  
+00:00 +6 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -11: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects HTTP requests without a token and serves the panel with a token [E]
+  HttpException: Connection reset by peer, uri = http://127.0.0.1:39093/?token=6bf895be3e41377c27ee66d63ef4ed6a6c20e90928fedaa0b444d09229f06227
+  dart:_http                        _HttpClient.getUrl
+  test/host_server_test.dart 27:42  main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                        Zone.registerUnaryCallback
+  test/host_server_test.dart 23:7   main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_test.dart 18:18                              main.<fn>.<fn>
+  
+00:00 +6 -12: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +6 -12: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects WebSocket handshake without a token and accepts a valid token [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 43:18                              main.<fn>.<fn>
+  
+00:00 +7 -12: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -13: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -13: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer requires a valid token for status, upload, download and list [E]
+  Expected: <403>
+    Actual: <400>
+  
+  package:matcher                                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18                    expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 74:7  main.<fn>.<fn>
+  
+00:00 +7 -14: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -14: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects WebSocket handshake without a token and accepts a valid token [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 43:18                              main.<fn>.<fn>
+  
+00:00 +7 -14: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer uploads in chunks, reports exact durable offset, and atomically completes [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 100:7  main.<fn>.<fn>
+  
+00:00 +7 -14: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer rejects WebSocket handshake without a token and accepts a valid token [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_test.dart 18:18                              main.<fn>.<fn>
+  
+00:00 +7 -15: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -15: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 141:7  main.<fn>.<fn>
+  
+00:00 +7 -16: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -16: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal is disabled by default and rejects a command [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 68:18                              main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 68:18                              main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_test.dart 18:18                              main.<fn>.<fn>
+  
+00:00 +7 -17: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -18: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -18: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer keeps the exact partial file when the client socket drops mid-chunk [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 177:7  main.<fn>.<fn>
+  
+00:00 +7 -19: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -19: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_test.dart: HydraHostServer rejects HTTP requests without a token and serves the panel with a token [E]
+  Expected: <403>
+    Actual: <400>
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test/backup_before_http_fix/host_server_test.dart 30:7  main.<fn>.<fn>
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:00 +7 -19: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range [E]
+  Expected: <206>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 189:7  main.<fn>.<fn>
+  
+00:00 +7 -20: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -20: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 200:7  main.<fn>.<fn>
+  
+00:00 +7 -21: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -21: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer rejects path traversal, mismatched offsets and upload identities [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 219:7  main.<fn>.<fn>
+  
+00:00 +7 -22: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +7 -22: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files [E]
+  Expected: <200>
+    Actual: <400>
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  test/backup_before_http_fix/host_server_file_transfer_test.dart 234:7  main.<fn>.<fn>
+  
+00:00 +8 -22: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +9 -22: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +9 -23: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/app_storage_test.dart: encrypts profile token and requires the master password
+00:00 +9 -23: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 93:20                              main.<fn>.<fn>
+  
+00:01 +10 -23: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:01 +11 -23: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination
+00:01 +11 -24: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:01 +11 -24: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination [E]
+  HttpException: HTTP 400: , uri = http://127.0.0.1:40769/api/upload/status?name=payload.bin&uploadId=jJfjXDPqnKLPhjQzuk-tsuh36AOFgyeR&total=262161#
+  package:black_hydra/services/remote_control_client.dart 204:7  HydraRemoteClient._readJsonResponse
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:01 +11 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:01 +11 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration resumes a local partial download with Range and finalizes an unknown-size complete part [E]
+  HttpException: Сервер не поддержал Range для докачки (HTTP 400): , uri = http://127.0.0.1:41771/api/download?name=range-payload.bin#
+  package:black_hydra/services/remote_control_client.dart 703:13  HydraRemoteClient.downloadFile
+  
+00:01 +12 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password
+00:01 +12 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/host_server_test.dart: HydraHostServer remote terminal streams output after explicit opt-in and password [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/host_server_test.dart 93:20                              main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/host_server_test.dart 18:18                              main.<fn>.<fn>
+  
+00:15 +13 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration streams an upload from disk and downloads it with a resumable destination [E]
+  SocketException: Сеть недоступна после 6 попыток. Передача остановлена; частичная копия будет удалена при доступности хоста. Последняя ошибка: SocketException: Write failed (OS Error: Broken pipe, errno = 32), address = 127.0.0.1, port = 55192
+  package:black_hydra/services/remote_control_client.dart 553:13  HydraRemoteClient.uploadFile
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/remote_control_client_file_transfer_test.dart 31:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 30:7       main.<fn>.<fn>
+  
+00:15 +13 -25: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration resumes a local partial download with Range and finalizes an unknown-size complete part
+00:15 +13 -26: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration resumes a local partial download with Range and finalizes an unknown-size complete part [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/remote_control_client_file_transfer_test.dart 31:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 30:7       main.<fn>.<fn>
+  
+00:15 +13 -26: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration rejects invalid names before opening a local destination
+00:15 +13 -27: /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/remote_control_client_file_transfer_test.dart: BLACK HYDRA streaming client integration rejects invalid names before opening a local destination [E]
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 543:79          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 561:103         HydraHostServer._acceptClient.<fn>
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _WebSocketImpl.listen
+  package:black_hydra/services/host_server.dart 548:12          HydraHostServer._acceptClient
+  package:black_hydra/services/host_server.dart 443:9           HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 442:24          HydraHostServer._handleRequest
+  ===== asynchronous gap ===========================
+  dart:_http                                                    _HttpServer.listen
+  package:black_hydra/services/host_server.dart 268:12          HydraHostServer.start
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 252:30          HydraHostServer.start
+  test/remote_control_client_file_transfer_test.dart 21:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 17:14      main.<fn>.<fn>
+  
+  Binding has not yet been initialized.
+  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+  package:flutter/src/foundation/binding.dart 338:9             BindingBase.checkInstance.<fn>
+  package:flutter/src/foundation/binding.dart 425:6             BindingBase.checkInstance
+  package:flutter/src/services/binding.dart 74:54               ServicesBinding.instance
+  package:flutter/src/services/platform_channel.dart 178:25     _findBinaryMessenger
+  package:flutter/src/services/platform_channel.dart 318:56     MethodChannel.binaryMessenger
+  package:flutter/src/services/platform_channel.dart 358:17     MethodChannel._invokeMethod
+  package:flutter/src/services/platform_channel.dart 538:12     MethodChannel.invokeMethod
+  package:black_hydra/services/host_platform_bridge.dart 98:22  HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerBinaryCallback
+  package:black_hydra/services/host_platform_bridge.dart 98:7   HostPlatformBridge.setKeepScreenOn
+  package:black_hydra/services/host_server.dart 320:79          HydraHostServer.stop
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  package:black_hydra/services/host_server.dart 299:5           HydraHostServer.stop
+  test/remote_control_client_file_transfer_test.dart 31:18      main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                    Zone.registerUnaryCallback
+  test/remote_control_client_file_transfer_test.dart 30:7       main.<fn>.<fn>
+  
+00:15 +13 -27: Some tests failed.
+
+Failing tests:
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer download supports Range and returns 206 with Content-Range
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer explicit DELETE removes only the partial upload
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer file listing hides partial and metadata files
+  /home/romablack1/BLACK_HYDRA_ROUND2_BUILD/test/backup_before_http_fix/host_server_file_transfer_test.dart: BLACK HYDRA resumable streaming file transfer has no 50 MiB total-file ceiling
+  ... and 23 more

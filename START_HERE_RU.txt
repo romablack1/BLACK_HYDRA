@@ -1,0 +1,19 @@
+BLACK HYDRA 1.2.3+14 — ПЕРЕДАЧА ФАЙЛОВ 5–50+ ГБ
+
+1) Распакуйте архив.
+2) Откройте терминал в корне проекта.
+3) Выполните:
+   dart format lib test
+   flutter pub get
+   flutter analyze
+   flutter test
+4) Соберите нужную платформу:
+   flutter build apk --release
+   flutter build windows --release
+   flutter build linux --release
+
+Потоковые передачи используют чанки upload по 12 МиБ, сервер пишет данные в .part порциями по 64 КиБ. При сетевом обрыве клиент ждёт 3 секунды, запрашивает серверный offset и продолжает. Download использует HTTP Range и локальный .part.
+
+Для файлов больше 4 ГБ не используйте FAT32. Нужен запас свободного места на обеих сторонах. Если используется Caddy/Nginx/Cloudflare, проверьте максимальный размер одного request body (не ниже 12 МиБ + запас) и request/read timeouts.
+
+ВАЖНО: в подготовительной среде Flutter/Dart SDK отсутствует; реальные flutter analyze/test/build нужно выполнить локально. Не открывайте порт 8088 в публичный Интернет без TLS/VPN.

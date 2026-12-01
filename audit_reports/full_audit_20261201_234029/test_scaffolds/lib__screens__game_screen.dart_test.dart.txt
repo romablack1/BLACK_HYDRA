@@ -1,0 +1,135 @@
+// AUTO-GENERATED TEST SCAFFOLD — NOT AN EXECUTABLE TEST FILE.
+// Review the real contract and dependencies before implementing.
+// The skip markers are intentional: no behavior is assumed or faked.
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group("lib/screens/game_screen.dart", () {
+    test("GameScreen.GameScreen [constructor] — public — line 10", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("GameScreen.createState [method] — public — line 14", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.initState [method] — public — line 30", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.dispose [method] — public — line 37", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._normalizedMoonlightHost [method] — private — line 43", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._launchMoonlight [method] — private — line 50", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 53", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.setState [method] — public — line 57", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._openSunshine [method] — private — line 75", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 78", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 83", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 88", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._copyHost [method] — private — line 109", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 111", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState._message [method] — private — line 114", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.build [method] — public — line 119", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.Scaffold [method] — public — line 121", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("_GameScreenState.SizedBox [method] — public — line 188", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+  });
+}

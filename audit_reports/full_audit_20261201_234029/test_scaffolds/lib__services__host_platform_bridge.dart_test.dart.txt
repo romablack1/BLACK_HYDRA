@@ -1,0 +1,198 @@
+// AUTO-GENERATED TEST SCAFFOLD — NOT AN EXECUTABLE TEST FILE.
+// Review the real contract and dependencies before implementing.
+// The skip markers are intentional: no behavior is assumed or faked.
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group("lib/services/host_platform_bridge.dart", () {
+    test("HydraScreenFrame.HydraScreenFrame [constructor] — public — line 7", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HydraCaptureStatus.HydraCaptureStatus [constructor] — public — line 14", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HydraPickedFile.HydraPickedFile [constructor] — public — line 21", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.isSupported [getter] — public — line 36", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.isIOS [getter] — public — line 38", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.supportsKeepScreenOn [getter] — public — line 39", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.supportsStreamingFilePicker [getter] — public — line 40", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.checkIOSJailbreak [method] — public — line 43", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.screenFrames [getter] — public — line 54", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.HydraScreenFrame [method] — public — line 63", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.HydraScreenFrame [method] — public — line 66", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.FormatException [method] — public — line 68", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.captureStatuses [getter] — public — line 70", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.HydraCaptureStatus [method] — public — line 76", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.getAndroidTelemetry [method] — public — line 83", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.setKeepScreenOn [method] — public — line 95", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.isAccessibilityEnabled [method] — public — line 106", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.openAccessibilitySettings [method] — public — line 117", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.requestScreenCapture [method] — public — line 124", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.stopScreenCapture [method] — public — line 129", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.dispatchGesture [method] — public — line 134", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.performGlobalAction [method] — public — line 154", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.setFocusedText [method] — public — line 159", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.pickUploadFile [method] — public — line 167", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.HydraPickedFile [method] — public — line 175", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.clearPickedFileTemp [method] — public — line 178", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+    test("HostPlatformBridge.downloadsDirectory [method] — public — line 189", () async {
+      // TODO Arrange: inject fakes/mocks for platform, network, storage, and time.
+      // TODO Act: call the API through its public entry point.
+      // TODO Assert: verify visible result, state transition, and side effects.
+      // Add relevant normal, invalid-input, boundary, and cleanup cases.
+    }, skip: 'TODO: implement behavior assertions; generated inventory only.');
+
+  });
+}

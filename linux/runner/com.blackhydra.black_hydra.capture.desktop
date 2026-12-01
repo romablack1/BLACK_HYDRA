@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BLACK HYDRA Capture Helper
+Comment=Internal KWin ScreenShot2 file-descriptor transport
+Exec=black_hydra_kwin_capture
+Terminal=false
+NoDisplay=true
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

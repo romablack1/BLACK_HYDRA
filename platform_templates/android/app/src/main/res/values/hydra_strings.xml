@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hydra_accessibility_description">Позволяет выполнять касания и системные действия по защищённым командам авторизованного BLACK HYDRA узла. Служба включается пользователем вручную.</string>
+</resources>

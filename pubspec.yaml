@@ -1,0 +1,26 @@
+name: black_hydra
+description: BLACK HYDRA — cross-platform remote access launcher for Apache Guacamole, Moonlight and scrcpy.
+version: 1.2.3+14
+publish_to: none
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cryptography: ^2.9.0
+  webview_flutter: ^4.14.1
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/black_hydra_logo.png
+    - assets/brand/black_hydra_icon.png

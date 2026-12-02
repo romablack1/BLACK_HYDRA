@@ -66,7 +66,7 @@ audit_reports/test_runs/<timestamp>/
 
 - Комплект проверен на CachyOS Linux с Flutter 3.50.1 и Dart 3.14.0. Полный последовательный запуск `flutter test --concurrency=1` завершился успешно: **92 теста пройдены**.
 - Отдельный `flutter analyze` выявил 96 замечаний уровня `info`, ноль предупреждений и ноль ошибок. Код завершения 1 связан с информационными замечаниями, а не с ошибками компиляции.
-- Скрипт `scripts/test-full.sh` автоматизирует форматирование, получение зависимостей, анализ, тестирование с LCOV и сводку покрытия. Последний полный запуск завершился успешно: 92/92 теста, покрытие Dart — 38,21%.
+- Скрипт `scripts/test-full.sh` автоматизирует форматирование, получение зависимостей, анализ, тестирование с LCOV и сводку покрытия. Последний полный запуск завершился успешно: 92/92 теста, покрытие Dart — 38,12%.
 - Flutter tests не подтверждают runtime-поведение Kotlin, Accessibility, MediaProjection, реальный ввод Linux/Windows, Xcode platforms, Guacamole, Sunshine/Moonlight или ADB/scrcpy. Для них приложена `NATIVE_TEST_MATRIX_RU.md`.
 - Нельзя считать 100% line coverage доказательством корректности. Нужны проверки контрактов, mutation testing и реальные устройства/ОС для нативных функций.
 - В текущем `android/app/build.gradle.kts` нет настроенного JUnit/Robolectric/AndroidX test runner. Нативные Kotlin tests потребуют отдельного решения по Gradle test stack.

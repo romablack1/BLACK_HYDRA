@@ -29,6 +29,7 @@ Future<void> _tapAndShowSnackBar(
   WidgetTester tester,
   Finder target,
 ) async {
+  await tester.ensureVisible(target);
   await tester.tap(target);
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
@@ -114,7 +115,7 @@ void main() {
       tester,
     ) async {
       await _pumpScreen(tester, const GameScreen());
-      await tester.enterText(find.byType(TextField).first, 'not a URL / path');
+      await tester.enterText(find.byType(TextField).first, 'https:///missing-host');
 
       await _tapAndShowSnackBar(
         tester,

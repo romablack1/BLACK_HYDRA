@@ -26,4 +26,36 @@ void main() {
     expect(result.open, isTrue);
     expect(result.elapsed.inMicroseconds, greaterThanOrEqualTo(0));
   });
+  test('reports a refused TCP connection', () async {
+    final profile = ConnectionProfile(
+      id: 'closed-port',
+      name: 'Closed local port',
+      serverUrl: '127.0.0.1',
+      port: 0,
+    );
+
+    final result = await ConnectionService.checkPort(
+      profile,
+      timeout: const Duration(seconds: 1),
+    );
+
+    expect(result.open, isFalse);
+    expect(result.error, isNotNull);
+    expect(result.error, isNotEmpty);
+    expect(result.elapsed.inMicroseconds, greaterThanOrEqualTo(0));
+  });
+
+  test('returns a failed port check for an invalid profile authority', () async {
+    final profile = ConnectionProfile(
+      id: 'invalid-host',
+      name: 'Invalid host',
+      serverUrl: '',
+      port: 443,
+    );
+
+    final result = await ConnectionService.checkPort(profile);
+
+    expect(result.open, isFalse);
+    expect(result.error, contains('корректный адрес сервера'));
+  });
 }

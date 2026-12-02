@@ -58,5 +58,4 @@ void main() {
     expect(result.open, isFalse);
     expect(result.error, contains('корректный адрес сервера'));
   });
-
 }

@@ -156,6 +156,7 @@ void main() {
         findsOneWidget,
       );
 
+      await tester.ensureVisible(find.text('Плавно'));
       await tester.tap(find.text('Плавно'));
       await tester.pump();
 
@@ -202,6 +203,7 @@ void main() {
     ) async {
       await _pumpScreen(tester, const MirrorScreen());
 
+      await tester.ensureVisible(find.text('60'));
       await tester.tap(find.text('60'));
       await tester.pump();
 

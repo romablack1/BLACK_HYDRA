@@ -230,3 +230,12 @@ Pin Flutter/Dart, Java, Gradle and platform toolchain versions; cache dependenci
 5. E2E + GitHub Actions; только после этого итоговый отчёт.
 
 Цель для Dart — поэтапно выйти на 80%, затем 90%, затем 95%+ и добиваться 100% для достижимой бизнес-логики/валидаторов. Остаток до абсолютных 100% должен быть прозрачно объяснён по платформенным и системным ограничениям. Никакой общий статус «всё протестировано» не ставить, пока не выполнены соответствующие нативные и end-to-end gates.
+
+## 10. Первая новая пачка — ожидает локального прогона
+
+В ветке `test/coverage-hardening-20261202` подготовлены, но пока **не объявляются пройденными**:
+- 30 контрактных тестов `HostPlatformBridge`: platform gates, method-channel success/failure, keep-screen-on, Accessibility, MediaProjection, gesture/text forwarding, picker validation and cleanup, downloads path;
+- 10 widget-тестов `SessionScreen` desktop fallback, `GameScreen` validation/quality selection и `MirrorScreen` command configuration;
+- 2 негативных теста `ConnectionService.checkPort`: отказ TCP-соединения и некорректный адрес профиля.
+
+Итого добавлено 42 тестовых сценария в этой пачке. Перед подсчётом покрытия необходимо выполнить `dart format`, целевые тесты, полный `scripts/test-full.sh`, анализатор, LCOV и проверку всех SHA-256. Если любой тест нестабилен или не проходит, исправить причину до merge; число тестов не является критерием приёмки само по себе.
